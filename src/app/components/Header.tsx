@@ -1,5 +1,6 @@
+import { Logo } from '../../shared/components/Logo/Logo'
 import { useEffect, useRef, useState } from 'react'
-import { Check, ChevronDown, Footprints, LayoutDashboard, Moon, NotebookPen, Plus, Sun, UsersRound } from 'lucide-react'
+import { Check, ChevronDown, LayoutDashboard, Moon, NotebookPen, Plus, Sun, UsersRound } from 'lucide-react'
 import type { Page, useTeams } from '../hooks/useTeams'
 import { useTheme } from '../../shared/hooks/useTheme'
 import s from './Header.module.css'
@@ -23,7 +24,7 @@ export function Header({ state }: { state: ReturnType<typeof useTeams> }) {
     <header className={s.header}>
       <div className={s.inner}>
         <button className={s.brand} onClick={() => state.go('Dashboard')}>
-          <span><Footprints size={26} strokeWidth={2.5}/></span>Walk Pack
+          <Logo/>
         </button>
         <nav className={s.nav}>
           {(Object.keys(items) as Page[]).map(page => {

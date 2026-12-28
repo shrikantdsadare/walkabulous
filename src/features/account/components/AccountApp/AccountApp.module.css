@@ -36,14 +36,6 @@
 
 .empty svg { color: var(--accent); }
 
-.bar strong svg {
-  padding: 7px;
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
-  background: var(--primary);
-  color: white;
-}
 
 .theme {
   display: grid;

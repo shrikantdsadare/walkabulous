@@ -1,3 +1,4 @@
+import mark from '../../../../shared/components/Logo/walk-pack.png?inline'
 import { PageSizes, rgb, StandardFonts, type PDFDocument, type PDFImage, type PDFPage } from 'pdf-lib'
 
 export const [width, height] = PageSizes.A4
@@ -37,7 +38,7 @@ export async function resources(doc: PDFDocument) {
     images.set(key, result)
     return result
   }
-  return { normal, bold, characters, image }
+  return { normal, bold, characters, image, logo: await doc.embedPng(mark) }
 }
 
 export function drawing(page: PDFPage, fonts: Awaited<ReturnType<typeof resources>>) {
@@ -74,7 +75,11 @@ export function drawing(page: PDFPage, fonts: Awaited<ReturnType<typeof resource
     page.drawImage(img, { x, y: h - baseline - 48 * scale, ...img.scale(scale) })
   }
 
-  return { text, box, name, height: h, width: page.getWidth() }
+  function logo(x: number, top: number, size: number) {
+    page.drawImage(fonts.logo, { x, y: h - top - size, width: size, height: size })
+  }
+
+  return { text, box, name, logo, height: h, width: page.getWidth() }
 }
 
 export type Pen = ReturnType<typeof drawing>

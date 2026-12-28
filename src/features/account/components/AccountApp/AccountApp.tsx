@@ -1,6 +1,7 @@
+import { Logo } from '../../../../shared/components/Logo/Logo'
 import { SessionLock } from '../SessionLock/SessionLock'
 import { useState } from 'react'
-import { Footprints, Moon, Plus, Sun, UsersRound } from 'lucide-react'
+import { Moon, Plus, Sun, UsersRound } from 'lucide-react'
 import { useTheme } from '../../../../shared/hooks/useTheme'
 import { useAccount } from '../../hooks/useAccount'
 import { RosterEditor } from '../RosterEditor/RosterEditor'
@@ -20,7 +21,7 @@ export function AccountApp({ readLocalTeams }: { readLocalTeams?: () => Team[] }
     <>
       <header className={s.header}>
         <div className={s.bar}>
-          <strong><Footprints size={24}/> Walk Pack</strong>
+          <strong><Logo/></strong>
           <button className={s.theme} onClick={toggle} aria-label={`Switch to ${next} mode`}>
             {next === 'dark' ? <Moon size={20}/> : <Sun size={20}/>}
           </button>

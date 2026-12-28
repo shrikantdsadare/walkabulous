@@ -1,0 +1,9 @@
+.mark {
+  width: 38px;
+  height: 38px;
+  flex: none;
+}
+
+@media (width <= 720px) {
+  .mark { width: 33px; height: 33px; }
+}

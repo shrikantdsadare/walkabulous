@@ -62,7 +62,8 @@ export async function overview(pen: Pen, team: string, period: Period, data: Rep
   const { box, text, name, height } = pen
   box(0, 0, pen.width, 125, ink)
   box(0, 0, pen.width, 5, purple)
-  text('WALK PACK', 30, 33, 12, paper, true)
+  pen.logo(30, 15, 27)
+  text('Walk Pack', 64, 34, 15, paper, true)
   text(period.toUpperCase() + '    /    ' + data.title, width - 30, 33, 11, paper, true, 350, true)
   text(person ? 'MEMBER OVERVIEW' : 'TEAM OVERVIEW', 30, 60, 9, tint, true)
   await name(person ?? team, 30, 88, 24, 531, true)

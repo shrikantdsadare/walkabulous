@@ -18,17 +18,7 @@
 
 .brand { font-size: 23px; font-weight: 850; letter-spacing: -1.1px; white-space: nowrap; }
 
-.brand span, .switcher span {
-  display: grid;
-  place-items: center;
-  border-radius: 12px;
-  width: 38px;
-  height: 38px;
-  background: var(--primary);
-  color: white;
-}
 
-.brand svg { transform: rotate(24deg); }
 .nav { gap: 34px; margin-inline: auto; }
 
 .theme {
@@ -64,7 +54,7 @@
 
 .teams { position: relative; font-size: 14px; }
 .switcher { padding: 6px 11px 6px 7px; border: 1px solid var(--border); border-radius: 12px; }
-.switcher span { width: 30px; height: 30px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); }
+.switcher span { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); }
 .switcher b { white-space: nowrap; max-width: 170px; text-overflow: ellipsis; overflow: hidden; }
 
 .list {
@@ -94,7 +84,6 @@
   .nav button { height: 48px; font-size: 13px; gap: 5px; }
   .switcher b { max-width: 26vw; }
   .brand { font-size: 20px; }
-  .brand span { width: 33px; height: 33px; }
 }
 
 @media (width <= 470px) {
