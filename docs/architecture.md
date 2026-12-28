@@ -4,9 +4,9 @@
 
 ## Running today
 
-React and TypeScript run in one browser. Vite builds the app. Data stays on the current
-origin and browser profile. Anyone with that profile can see all teams. There is no server,
-account boundary, synchronization or backup. Use the local version for a single organizer.
+The dashboard at `/` runs in one browser. Vite builds the app. Data stays on the current
+origin and browser profile. Anyone with that profile can see all teams. This mode has no account boundary,
+synchronization or backup. Use the local version for a single organizer.
 
 ```mermaid
 flowchart LR
@@ -28,7 +28,24 @@ flowchart LR
   daily shortfalls and chart buckets from the same records. The app stores only the inputs.
   Theme preference is local and independent of the team snapshot.
 
-## Proposed shared version
+## Account teams today
+
+The Node service also serves `/account`. Its React feature reads only the private roster API.
+The original dashboard never sends browser teams to this service. The two modes share theme
+preference. An account can own many teams and each team has exactly one owner.
+
+- Fastify handles OpenID Connect authorization code flow with PKCE, nonce, state and signed
+  ID tokens. Login attempts expire after ten minutes. PostgreSQL stores hashed session
+  identifiers with an eight-hour lifetime. The production cookie is Secure and HttpOnly.
+- Read `GET /api/v1/session` first. Send its non-credential `sessionTag` as `X-Session-Tag`
+  for roster requests and logout. This prevents an old tab writing under a replacement
+  session. Mutations also require the configured origin and `X-Walk-Pack: 1`.
+- The [initial migration](../server/migrations/001_roster.sql) and [routes](../server/teams/index.ts)
+  cover team list, creation, detail, rename and walker creation and updates with goals.
+  Revisions protect existing teams. [Setup instructions](../README.md#account-teams) cover
+  the temporary demo and production configuration.
+
+## Target shared version
 
 Use this design when organizers need access on multiple devices or want to invite others.
 Keep the approved React screens. Add one same-origin Node.js TypeScript API and one PostgreSQL
@@ -49,7 +66,7 @@ flowchart LR
 
 ### Access and privacy
 
-The proposed first release gives the creator owner access. Only an owner may invite or
+Future collaboration keeps the creator as owner. Only an owner may invite or
 remove users. Editors can manage walkers, steps, goals and imports. Viewers can read
 the team dashboard including names and individual daily results. Keep invitations off
 until the organizer confirms that level of visibility. A CSV row never grants access.
@@ -122,9 +139,9 @@ Return 422 with field or row errors for invalid input. No partial writes.
 ## Delivery sequence
 
 1. **Complete** — Isolate browser persistence and protect the approved behavior with tests.
-2. **Next** — Implement a private owner-only team and roster with sign-in, migrations,
+2. **Complete** — Implement a private owner-only team and roster with sign-in, migrations,
    revision checks and cross-team access tests. Keep the local prototype available separately.
-3. Add manual entries, goals and read-only reports. Move the pure calculation code to a
+3. **Next** — Add manual entries, bulk goal changes and read-only reports. Move the pure calculation code to a
    shared domain module and run the same synthetic fixtures against both implementations.
 4. Add preview and commit, opt-in migration and restore tests. Exercise concurrent edits,
    duplicate submissions, rollback, missing days and mismatched team IDs before inviting users.

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Check, ChevronDown, Footprints, LayoutDashboard, Moon, NotebookPen, Plus, Sun, UsersRound } from 'lucide-react'
 import type { Page, useTeams } from '../hooks/useTeams'
-import { useTheme } from '../hooks/useTheme'
+import { useTheme } from '../../shared/hooks/useTheme'
 import s from './Header.module.css'
 
 const items = { Dashboard: LayoutDashboard, 'Step log': NotebookPen, Members: UsersRound }

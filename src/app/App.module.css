@@ -1,6 +1,6 @@
 .main { max-width: 1264px; padding: 32px; margin: auto; }
 .footer { color: var(--muted); font-size: 13px; text-align: center; margin: 26px auto; }
-.footer button { color: var(--accent); }
+.footer button, .footer a { color: var(--accent); }
 .notice, .error { padding: 12px 16px; border-radius: 12px; font-size: 14px; margin-bottom: 16px; }
 .notice { display: flex; align-items: center; gap: 10px; background: light-dark(#dbf7ea, #123934); color: light-dark(#10694b, #6fe7be); }
 .notice button { margin-left: auto; }

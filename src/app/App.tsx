@@ -31,6 +31,7 @@ export function App() {
         {page === 'Members' && <TeamPage key={team.id} {...props} teamNames={teams.map(t => t.name)}/>}
         <footer className={s.footer}>
           {team.id === 'demo' && <>Sample team · </>}Saved in this browser · <button onClick={() => open('Create team')}>Create team</button>
+          {document.querySelector('meta[name="walk-pack-api"]') && <> · <a href="/account">Online teams</a></>}
         </footer>
       </main>
       {dialog && <Modal close={close} title={dialog}>

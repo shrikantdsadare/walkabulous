@@ -1,0 +1,31 @@
+.form,
+.form label {
+  display: grid;
+  gap: 20px;
+}
+
+.form label {
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.form [role="alert"] { color: light-dark(#992029, #ffa9b4); }
+
+.form div {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.review {
+  padding: 14px;
+  background: var(--subtle);
+  border-radius: 12px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  max-height: 155px;
+  overflow: auto;
+}
+
+.review p { margin-top: 6px; }

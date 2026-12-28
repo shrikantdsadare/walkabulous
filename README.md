@@ -1,6 +1,10 @@
 # Walk Pack
 
-Walk Pack is a browser-local React prototype for exploring group step reports.
+Walk Pack is a React app for exploring group step reports. The dashboard at `/` uses
+browser storage. The Node server also provides private, account-based team management
+at `/account`. These two sets of teams remain separate.
+
+## Local dashboard
 
 1. Open the Pace Setters sample menu and select **Create team**.
 2. Choose **Import CSV**, check new and matched names, then confirm the import.
@@ -13,9 +17,9 @@ Walk Pack is a browser-local React prototype for exploring group step reports.
    personal metrics. Day view opens the member comparison automatically.
 5. Use the moon or sun in the header to switch themes. Your browser remembers this preference.
 
-The app stores names, goals and daily counts in localStorage on the current browser
-and origin. Anyone using that browser profile can access them. There are no accounts,
-cloud sync or backups. Keep original exports and avoid shared devices.
+The dashboard stores names, goals and daily counts in localStorage on the current browser
+and origin. Anyone using that browser profile can access them. Local teams have no
+account sync or backups. Keep original exports and avoid shared devices.
 
 See the [architecture and rollout plan](docs/architecture.md) for current storage, shared access and migration.
 
@@ -39,6 +43,41 @@ Run `npm run check` for the same checks as CI.
 | `npm run preview` | Serve the production build locally |
 
 See [AGENTS.md](AGENTS.md) for feature ownership, styling and testing conventions.
+
+## Account teams
+
+Run `npm run dev:account` as a non-root user. Open http://127.0.0.1:3100/account,
+choose **Sign in** and select demo A or B. Create and rename teams, add walkers and
+edit their names and individual goals. Sign out and switch accounts to check isolation.
+The development server uses a temporary PostgreSQL cluster and synthetic identities.
+Use sample data only. Stopping it discards all demo rosters. This command builds once.
+The standard Vite development server runs the local dashboard alone.
+
+`npm run test:api` runs PostgreSQL integration tests and simulates the OpenID provider
+with temporary signing keys. No external database or provider credentials are needed.
+`npm run test:ui` runs the browser unit tests.
+
+### Configuring the account service
+
+Use Node 24 behind an HTTPS proxy on the same host. Provide settings through the
+environment. Keep client secrets and database credentials out of the repository.
+
+| Variable | Value |
+| --- | --- |
+| DATABASE_URL | PostgreSQL URL including credentials and database, without query parameters. Use verified TLS for remote hosts. Only 127.0.0.1 uses plaintext. |
+| APP_ORIGIN | Exact public HTTPS origin without path or trailing slash |
+| OIDC_ISSUER | HTTPS issuer with discovery and signed ID tokens |
+| OIDC_CLIENT_ID, OIDC_CLIENT_SECRET | Confidential client with client_secret_basic, authorization code flow and S256 PKCE |
+| PORT | Loopback port, defaults to 3100 |
+
+Register `${APP_ORIGIN}/api/v1/callback` as the exact redirect URI. Run `npm run build`,
+then `npm run migrate` with schema privileges. Use a limited runtime database role for
+`npm start`. Production startup has no demo sign-in. Sign-out ends the Walk Pack session
+only. The identity provider may keep its own session.
+
+Before live use restrict provider access, rate-limit login, callback and writes, exclude
+cookies, query strings and bodies from logs, and verify encrypted backups and restore.
+See the architecture plan for remaining privacy and deployment decisions.
 
 ## Step report format
 
