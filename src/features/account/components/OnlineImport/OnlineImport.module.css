@@ -1,0 +1,17 @@
+.body, .file {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: minmax(0, 1fr);
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.body h2 { margin-right: 32px; }
+.file { padding: 16px; background: var(--subtle); border-radius: 12px; }
+.file input { width: 100%; }
+.body [role="alert"] { color: light-dark(#992029, #ffa9b4); }
+.check, .actions { display: flex; align-items: center; gap: 10px; }
+.check input { accent-color: var(--accent); }
+.actions { flex-wrap: wrap; justify-content: flex-end; }
+.actions button:first-child { margin-right: auto; }

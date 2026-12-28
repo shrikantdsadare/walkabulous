@@ -55,8 +55,7 @@ Filter by member or select a missed-day count for dates and shortfalls. Setting 
 for one person or all current members recalculates historical results.
 
 If another tab has saved changes, compare the latest values with your edits before
-retrying. Sign out and switch accounts to check isolation. CSV import is currently
-available only in the local dashboard. No local names or steps transfer automatically.
+retrying. Sign out and switch accounts to check isolation. No local names or steps transfer automatically.
 The development server uses a temporary PostgreSQL cluster and synthetic identities.
 Use sample data only. Stopping it discards all demo rosters. This command builds once.
 The standard Vite development server runs the local dashboard alone.
@@ -64,6 +63,30 @@ The standard Vite development server runs the local dashboard alone.
 `npm run test:api` runs PostgreSQL integration tests and simulates the OpenID provider
 with temporary signing keys. No external database or provider credentials are needed.
 `npm run test:ui` runs the browser unit tests.
+
+### Try an account import
+
+1. In a new account team, choose **Import CSV** and **Download sample CSV**. Select
+   the downloaded file with **Choose a CSV report**. The browser reads it locally.
+2. Choose **Preview online** to send names, goals and daily counts. Review new and
+   matched walkers, goals and any replacements. Only the preview metadata is stored
+   before confirmation. Cancel to leave the team unchanged.
+3. Check the new names for duplicates and choose **Confirm import**. The sample has
+   two walkers, five entries and 23,000 steps for the week of 2 February 2026.
+   Click Mira Rao’s two misses to see a total shortfall of 8,000 steps.
+4. Preview the same file again. Expect five unchanged entries. Change a saved count
+   in **Step log** and preview again to see the proposed replacement. Cancel to keep
+   your correction. If a response is lost, use **Retry import** in the same dialog.
+   If you already reloaded, check the latest team and preview the file again.
+
+To copy an existing team, open **Import CSV → Copy a local team** from the destination
+account team. Select a source, review the details, preview online and confirm. This
+requires the same browser profile, scheme, host and port. For a demo, first create a
+local team at http://127.0.0.1:3100/ and use the account page on that same server.
+The standalone HTML and Vite server use different storage. Import the source CSV directly
+if your account cannot see those teams. Built-in sample walkers stay local even if edited.
+For large teams, review and confirm each numbered part separately. Keep the local team
+unchanged between parts. Original data stays in the browser. Matched online goals win.
 
 ### Configuring the account service
 

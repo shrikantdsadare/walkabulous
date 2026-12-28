@@ -8,7 +8,9 @@ import { ReviewChanges } from '../ReviewChanges/ReviewChanges'
 import { Workspace, canLeave } from '../Workspace/Workspace'
 import s from './AccountApp.module.css'
 
-export function AccountApp() {
+import type { Team } from '../../../../shared/types'
+
+export function AccountApp({ readLocalTeams }: { readLocalTeams?: () => Team[] }) {
   const { next, toggle } = useTheme()
   const account = useAccount()
   const { team, status, edit, error, open, busy, submit, review, closeReview } = account
@@ -35,8 +37,7 @@ export function AccountApp() {
           </button>}
         </div>
         <p className={s.description}>
-          Members, goals and step logs save to your account. CSV imports stay
-          in the <a href="/">local dashboard</a> and don’t sync here.
+          Members, goals and step logs save to your account. The <a href="/">local dashboard</a> stays separate.
         </p>
         {!edit && error && <p className={s.error} role="alert">{error}</p>}
         {status === 'loading' && <p role="status">Loading teams…</p>}
@@ -55,7 +56,7 @@ export function AccountApp() {
           <p>Once you create a team, add walkers and set their daily step goals.</p>
         </div>}
         {ready && team && <Workspace key={team.id} team={team} account={account}
-          dirty={dirty} setDirty={setDirty}/>}
+          readLocalTeams={readLocalTeams} dirty={dirty} setDirty={setDirty}/>}
         {edit && <RosterEditor edit={edit} account={account}/>}
         {!account.locked && review && <ReviewChanges {...review} close={closeReview}/>}
       </main>

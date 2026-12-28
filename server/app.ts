@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url'
 import { sessionRoutes, type SignIn } from './auth/session.ts'
 import { registerTeams } from './teams/index.ts'
 import { registerReports } from './reports/index.ts'
+import { registerImports } from './imports/index.ts'
 
 export function buildServer(pool: Pool, origin: string,
   identity: (app: FastifyInstance, signIn: SignIn) => void, serveUi = false) {
@@ -34,6 +35,7 @@ export function buildServer(pool: Pool, origin: string,
       })
       await registerTeams(teams, pool)
       registerReports(teams, pool)
+      registerImports(teams, pool)
     })
   })
   if (serveUi) {

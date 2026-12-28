@@ -1,3 +1,4 @@
+import { readCsv } from '../utils/parseCsvFile'
 import { useRef, useState } from 'react'
 import type { Team } from '../../../shared/types'
 import { prepareImport } from '../utils/importReport'
@@ -14,10 +15,7 @@ export function useImport(team: Team) {
     setError('')
     setPreview(undefined)
     try {
-      if (!/\.csv$/i.test(file.name) || file.size > 1024 * 1024) {
-        throw new Error('Choose a CSV file up to 1 MB.')
-      }
-      const text = await file.text()
+      const text = await readCsv(file)
       if (current === request.current) setPreview(prepareImport(text, team))
     } catch (error) {
       if (current === request.current) {

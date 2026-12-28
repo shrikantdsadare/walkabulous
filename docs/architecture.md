@@ -31,7 +31,7 @@ flowchart LR
 ## Account teams today
 
 The Node service also serves `/account`. Its React feature uses the private team API.
-The original dashboard never sends browser teams to this service. The two modes share theme
+Copying a browser team requires an explicit account import. The two modes share theme
 preference. An account can own many teams and each team has exactly one owner.
 
 - Fastify handles OpenID Connect authorization code flow with PKCE, nonce, state and signed
@@ -43,6 +43,7 @@ preference. An account can own many teams and each team has exactly one owner.
 - The [initial migration](../server/migrations/001_roster.sql) and [routes](../server/teams/index.ts)
   cover team list, creation, detail, rename and walker creation and updates with goals.
   The [daily entries migration](../server/migrations/002_entries.sql) adds manual logging.
+  The [import migration](../server/migrations/003_imports.sql) adds preview metadata and receipts.
   Existing installations must rerun `npm run migrate` before starting the new version.
   Revisions protect existing teams. [Setup instructions](../README.md#account-teams) cover
   the temporary demo and production configuration.
@@ -146,6 +147,25 @@ Return 422 with field or row errors for invalid input. No partial writes.
 
 ### Import and migration
 
+The [import endpoints](../server/imports/index.ts) accept normalized JSON up to 2 MiB.
+The browser enforces the original 1 MiB CSV limit. See the [request types](../src/shared/imports.ts)
+for the payload. The preview token doubles as the operation ID. PostgreSQL stores its
+digest, the owner, team, payload digest and expiry. Unconfirmed previews expire in 15
+minutes and a later preview prunes expired rows. Committed retries return the original
+receipt and the current team. A fully unchanged import preserves the team revision and
+manual edit metadata. A stale preview requires a refresh and new review.
+
+Local copies can include people without recorded days. The browser separates added
+members from built-in sample IDs and splits large teams into independent batches.
+The client reconciles the receipt, each submitted cell and effective goals against
+the returned team. It never deletes local data. Retry state lives in the open tab.
+
+The [restore test](../server/imports/restore.integration.test.ts) exercises a logical
+round trip of synthetic rows into a fresh migrated cluster, excluding sessions and
+pending previews. A deployment still needs an encrypted backup and recovery drill
+with the hosting provider. Rate-limit bulk operations before public access.
+
+
 1. Parse the file in the browser. Accept up to 1 MiB, 1,000 people and 50,000 daily cells.
    Ignore summary columns. Send only names, goals and dated values to the authorized API.
    Independently enforce payload, count and schema limits on the server.
@@ -168,5 +188,5 @@ Return 422 with field or row errors for invalid input. No partial writes.
    revision checks and cross-team access tests. Keep the local prototype available separately.
 3. **Complete** — Add manual entries, bulk goal changes and read-only reports. Move the pure calculation code to a
    shared domain module and run the same synthetic fixtures against both implementations.
-4. **Next** — Add preview and commit, opt-in migration and restore tests. Exercise concurrent edits,
+4. **Complete** — Add preview and commit, opt-in migration and restore tests. Exercise concurrent edits,
    duplicate submissions, rollback, missing days and mismatched team IDs before inviting users.

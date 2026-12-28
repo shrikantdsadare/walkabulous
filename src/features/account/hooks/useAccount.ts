@@ -130,6 +130,28 @@ export function useAccount() {
     return false
   }
 
+  async function importRequest<T>(action: 'preview' | 'commit' | 'refresh', body?: object) {
+    const current = tag.current
+    if (!team || !current || locked) throw new Error('Check your session.')
+    const path = 'teams/' + encodeURIComponent(team.id) + '/imports/'
+    try {
+      const data = action === 'refresh'
+        ? (await loadTeams(current)).teams.find(t => t.id === team.id)
+        : await request<T>(path + action, current, 'POST', body)
+      if (!data || current !== tag.current) throw new Error('Team unavailable.')
+      return data as T
+    } catch (e) {
+      if (current === tag.current && e instanceof RequestError && e.status === 401) {
+        clear('Your session has expired. Sign in again.')
+      }
+      throw e
+    }
+  }
+
+  function replaceTeam(updated: Roster) {
+    if (tag.current) setTeams(previous => previous.map(item => item.id === updated.id ? updated : item))
+  }
+
   function closeReview() {
     if (!review) return
     setTeams(teams.map(item => item.id === review.latest.id ? review.latest : item))
@@ -184,6 +206,6 @@ export function useAccount() {
 
   return {
     teams, team, setActive, patchTeam, review, closeReview, status, error, edit, open, busy,
-    submit, conflict, locked, checkSession,
+    submit, conflict, locked, checkSession, importRequest, replaceTeam,
   }
 }

@@ -112,11 +112,11 @@ test.each([null, 'session-b'])('clears account on another tab’s session event 
 const day = '2026-09-10'
 const tracked = { ...team, members: [{ ...walker, steps: { [day]: 1800 } }] }
 
-test('online dashboard patches the whole team goal and shows saved steps without CSV import', async () => {
+test('online dashboard patches the whole team goal and offers CSV import', async () => {
   const fetch = setup(session(), ok({ teams: [tracked] }),
     ok({ ...tracked, revision: 4, members: [{ ...tracked.members[0], goal: 5000 }] }))
   await click('Set daily goal')
-  expect(screen.queryByText('Import CSV')).toBeNull()
+  expect(screen.getByText('Import CSV')).toBeInTheDocument()
   fireEvent.change(screen.getByRole('spinbutton'), { target: { value: '5000' } })
   await click('Save goal')
   await screen.findByText('Team overview')
