@@ -24,7 +24,7 @@ export async function database() {
   const user = 'postgres'
   const password = randomBytes(32).toString('hex')
   const cluster = new EmbeddedPostgres({
-    databaseDir: await mkdtemp(join(tmpdir(), 'walk-pack-')),
+    databaseDir: await mkdtemp(join(tmpdir(), 'walkabulous-')),
     port, user, password, persistent: false, authMethod: 'scram-sha-256',
     postgresFlags: ['-h', host, '-k', ''],
     initdbFlags: ['--encoding=UTF8', '--locale=C'],

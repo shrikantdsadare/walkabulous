@@ -18,6 +18,8 @@ async function checkPages(team: Team, period: Period) {
   const bytes = await createReport(team, day, period)
   const doc = await PDFDocument.load(bytes, { throwOnInvalidObject: true })
   expect(doc.getPageCount()).toBe(team.members.length + 1)
+  expect(doc.getTitle()).toBe('WalkAbulous | Trail Club | ' + report(team.members, day, period).title)
+  expect(doc.getCreator()).toBe('WalkAbulous')
   const logos = new Set<string>()
   const data = report(team.members, day, period)
   const totals = [data.total, ...data.rows.map(row => row.total)]

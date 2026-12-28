@@ -23,7 +23,7 @@ export function OnlineImport(props: ImportProps) {
             if (file) void flow.chooseFile(file)
           }}/>
         </label>
-        <a download="walk-pack-sample.csv" href={sampleUrl}>Download sample CSV</a>
+        <a download="WalkAbulous-sample.csv" href={sampleUrl}>Download sample CSV</a>
         {readLocalTeams && <button className="secondary" disabled={busy} onClick={flow.listLocal}>
           Copy a local team
         </button>}

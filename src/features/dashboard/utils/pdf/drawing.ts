@@ -1,5 +1,5 @@
 import { postcard } from '../postcards'
-import mark from '../../../../shared/components/Logo/walk-pack.png?inline'
+import mark from '../../../../shared/components/Logo/walkabulous.png?inline'
 import { PageSizes, rgb, StandardFonts, type PDFDocument, type PDFImage, type PDFPage } from 'pdf-lib'
 
 export const [width, height] = PageSizes.A4

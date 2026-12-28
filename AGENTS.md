@@ -1,4 +1,4 @@
-# Walk Pack development guidelines
+# WalkAbulous development guidelines
 
 Use React, strict TypeScript and npm. Read the relevant feature and tests before making changes.
 
@@ -51,7 +51,7 @@ Use React, strict TypeScript and npm. Read the relevant feature and tests before
   task-owned changes after verification. Honor local-only requests. Within authorized Git
   scope, publish to a task branch by default, verify the remote commit and check CI when
   available. Fix failures caused by the change. Distinguish local results from remote CI.
-- For routine Walk Pack delivery within the user's authorized scope, merge the reviewed
+- For routine WalkAbulous delivery within the user's authorized scope, merge the reviewed
   task branch into `main` without another prompt once tests, independent review, security
   checks and required CI pass. Respect narrower requests and all repository protections.
   Stop for significant risk or unresolved blockers. Never bypass checks or force-push.

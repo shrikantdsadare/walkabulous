@@ -1,4 +1,4 @@
-# Walk Pack architecture
+# WalkAbulous architecture
 
 **Approved design baseline** [64288d0](https://github.com/shrikantdsadare/walk-pack/commit/64288d0)
 
@@ -81,7 +81,7 @@ measured processing times exceed the hosting request budget.
 
 ```mermaid
 flowchart LR
-  Browser[React app] -->|HTTPS and session cookie| API[Walk Pack API]
+  Browser[React app] -->|HTTPS and session cookie| API[WalkAbulous API]
   API -->|Sign in| ID[Identity provider]
   API --> Access[Team authorization]
   Access --> Commands[Teams, goals, entries and imports]

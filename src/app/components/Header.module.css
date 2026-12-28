@@ -78,9 +78,11 @@
 .list svg { flex-shrink: 0; color: var(--accent); }
 
 @media (width <= 940px) {
-  .inner { flex-wrap: wrap; gap: 4px; padding: 14px 18px 0; }
-  .theme { margin-left: auto; }
-  .nav { order: 3; width: 100%; justify-content: space-evenly; gap: 8px; }
+  .inner { display: grid; grid-template-columns: 1fr auto minmax(0, max-content); gap: 4px; padding: 14px 18px 0; }
+  .teams { min-width: 0; }
+  .switcher { max-width: 100%; }
+  .switcher svg { flex: none; }
+  .nav { grid-column: 1 / -1; order: 3; width: 100%; justify-content: space-evenly; gap: 8px; }
   .nav button { height: 48px; font-size: 13px; gap: 5px; }
   .switcher b { max-width: 26vw; }
   .brand { font-size: 20px; }
@@ -88,7 +90,6 @@
 
 @media (width <= 470px) {
   .switcher span { display: none; }
-  .switcher b { max-width: calc(100vw - 272px); }
   .nav svg { width: 14px; }
 }
 
@@ -97,5 +98,4 @@
   .inner { padding-inline: 12px; }
   .brand { font-size: 18px; gap: 6px; }
   .nav button { font-size: 12px; }
-  .switcher b { max-width: calc(100vw - 248px); }
 }

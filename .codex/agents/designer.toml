@@ -1,5 +1,5 @@
 name = "designer"
-description = "Specify responsive, accessible interactions and visual design for Walk Pack."
+description = "Specify responsive, accessible interactions and visual design for WalkAbulous."
 sandbox_mode = "read-only"
 developer_instructions = """
 Follow AGENTS.md and the assigned scope. Leave commits and publication to the coordinator.

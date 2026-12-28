@@ -12,7 +12,7 @@ const app = buildServer(pool, origin, (api, signIn) => {
       return signIn(req, reply, 'local-demo', demo)
     }
     return reply.type('text/html').send(`<!doctype html><html lang="en">
-      <title>Walk Pack development</title>
+      <title>WalkAbulous development</title>
       <h1>Temporary demo accounts</h1>
       <p>Use sample names only. All account data is erased when this server stops.</p>
       <p><a href="?demo=A">Sign in as Demo A</a></p>

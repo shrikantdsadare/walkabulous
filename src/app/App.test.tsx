@@ -9,6 +9,7 @@ beforeEach(() => {
 
 test('opens a sample team and filters the dashboard from its leaderboard', () => {
   render(<App />)
+  expect(screen.getByRole('button', { name: 'WalkAbulous' })).toBeVisible()
   expect(screen.getByRole('heading', { level: 1, name: /Team overview/ })).toBeVisible()
   const metric = screen.getByText('Total steps', { selector: 'div' }).parentElement!
   const original = metric.textContent

@@ -1,6 +1,6 @@
-# Walk Pack
+# WalkAbulous
 
-Walk Pack is a React app for exploring group step reports. The dashboard at `/` uses
+WalkAbulous is a React app for exploring group step reports. The dashboard at `/` uses
 browser storage. The Node server also provides private, account-based dashboards and team management
 at `/account`. These two sets of teams remain separate.
 
@@ -106,7 +106,7 @@ environment. Keep client secrets and database credentials out of the repository.
 
 Register `${APP_ORIGIN}/api/v1/callback` as the exact redirect URI. Run `npm run build`,
 then `npm run migrate` with schema privileges. Use a limited runtime database role for
-`npm start`. Production startup has no demo sign-in. Sign-out ends the Walk Pack session
+`npm start`. Production startup has no demo sign-in. Sign-out ends the WalkAbulous session
 only. The identity provider may keep its own session.
 
 Before live use restrict provider access, rate-limit login, callback and writes, exclude

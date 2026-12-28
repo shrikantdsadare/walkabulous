@@ -1,3 +1,4 @@
+import { appName } from '../../../../shared/brand'
 import { PDFDocument, PageSizes } from 'pdf-lib'
 import type { Team } from '../../../../shared/types'
 import { report, type Period } from '../metrics'
@@ -12,8 +13,8 @@ export async function createReport(team: Team, day: string, period: Period, sign
   const current = report(team.members, day, period)
   const prior = report(team.members, day, period, -1)
   const pages = team.members.length + 1
-  doc.setTitle('Walk Pack | ' + team.name + ' | ' + current.title)
-  doc.setCreator('Walk Pack')
+  doc.setTitle(appName + ' | ' + team.name + ' | ' + current.title)
+  doc.setCreator(appName)
   const first = drawing(doc.addPage(boardSize(team.members.length)), fonts)
   await overview(first, team.name, period, current, prior, 1, pages)
   await leaderboard(first, current.rows)
@@ -37,7 +38,7 @@ export async function downloadReport(team: Team, day: string, period: Period, si
   const blob = new Blob([new Uint8Array(bytes)], { type: 'application/pdf' })
   const link = document.createElement('a')
   link.href = URL.createObjectURL(blob)
-  link.download = 'Walk-Pack-' + period + '-' + day + '.pdf'
+  link.download = appName + '-' + period + '-' + day + '.pdf'
   try {
     document.body.append(link)
     link.click()
