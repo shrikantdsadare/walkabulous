@@ -1,3 +1,5 @@
+import { useState } from 'react'
+import { MissedDays } from './MissedDays'
 import { ArrowRight, ChevronRight, Trophy } from 'lucide-react'
 import { num, type Report } from '../utils/metrics'
 import s from './Leaderboard.module.css'
@@ -22,6 +24,8 @@ function ranks(rows: Report['rows']) {
 }
 
 export function Leaderboard({ data, onSelect, onMembers }: Props) {
+  const [selected, select] = useState('')
+  const walker = data.rows.find(row => row.member.id === selected)
   const places = ranks(data.rows)
   return (
     <section className={s.card} aria-label="Team standings">
@@ -56,8 +60,10 @@ export function Leaderboard({ data, onSelect, onMembers }: Props) {
                   </button>
                 </th>
                 <td className={s.misses}>
-                  {count ? <span data-perfect={misses === 0}
-                    title={`${misses} misses in ${count} logged days`}>{misses}</span> : '—'}
+                  {count ? <button type="button" data-perfect={misses === 0}
+                    onClick={() => select(member.id)} aria-haspopup="dialog"
+                    aria-label={`${member.name}: ${misses} missed ${misses === 1 ? 'day' : 'days'}`}
+                    title="Show daily goal details">{misses}</button> : '—'}
                 </td>
                 <td className={s.total}>{count ? num(total) : '—'}</td>
                 <td className={s.average}>{count ? num(avg) : '—'}</td>
@@ -76,6 +82,7 @@ export function Leaderboard({ data, onSelect, onMembers }: Props) {
           </tbody>
         </table>
       )}
+      {walker && <MissedDays walker={walker} period={data.title} close={() => select('')}/>}
     </section>
   )
 }

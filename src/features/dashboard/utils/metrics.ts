@@ -61,18 +61,16 @@ export function report(members: Member[], day: string, period: Period, offset = 
 
   const rows = members.map(member => {
     const values: number[] = []
-    let hits = 0
+    const missedDays: { date: string, steps: number, shortfall: number }[] = []
     for (const [date, steps] of Object.entries(member.steps)) {
       if (date < start || date > end) continue
       const group = groups.get(date.slice(0, monthly ? 7 : 10))!
       group.values.push(steps)
       values.push(steps)
-      if (steps >= member.goal) {
-        group.hits++
-        hits++
-      }
+      if (steps >= member.goal) group.hits++
+      else missedDays.push({ date, steps, shortfall: member.goal - steps })
     }
-    return { member, ...summarize(values, hits) }
+    return { member, missedDays, ...summarize(values, values.length - missedDays.length) }
   }).sort((a, b) => b.total - a.total || b.count - a.count)
   const points = [...groups.values()].map(({ name, detail, values, hits }) =>
     ({ name, detail, ...summarize(values, hits) }))

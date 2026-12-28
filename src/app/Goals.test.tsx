@@ -77,3 +77,43 @@ test('the team-wide goal updates every member, including those without entries',
   const saved = JSON.parse(localStorage.getItem(key)!)
   expect(saved.teams[0].members.map((member: { goal: number }) => member.goal)).toEqual([4500, 4500, 4500])
 })
+
+test('miss details show the selected walker’s monthly shortfalls and preserve dashboard filters', () => {
+  render(<App />)
+  fireEvent.click(screen.getByRole('button', { name: 'Month' }))
+  fireEvent.change(screen.getByLabelText('Filter by member'), { target: { value: 'b' } })
+  fireEvent.click(screen.getByRole('button', { name: 'Asha: 2 missed days' }))
+
+  const dialog = within(screen.getByRole('dialog', { name: 'Goal details for Asha' }))
+  expect(dialog.getByText('May 2026')).toBeVisible()
+  expect(dialog.getByText('2 of 3 logged days below goal')).toBeVisible()
+  const table = within(dialog.getByRole('table', { name: 'Daily shortfalls' }))
+  expect(table.getAllByRole('columnheader').map(header => header.textContent))
+    .toEqual(['Date', 'Steps walked', 'Steps short'])
+  const rows = table.getAllByRole('row').slice(1).map(row => [
+    row.querySelector('time')?.dateTime,
+    ...within(row).getAllByRole('cell').map(cell => cell.textContent),
+  ])
+  expect(rows).toEqual([
+    ['2026-05-04', '0', '5,000'],
+    ['2026-05-01', '4,000', '1,000'],
+  ])
+  expect(dialog.getByText('6,000 steps')).toBeVisible()
+
+  fireEvent.click(dialog.getByRole('button', { name: 'Close dialog' }))
+  expect(screen.queryByRole('dialog')).toBeNull()
+  expect(screen.getByLabelText('Filter by member')).toHaveValue('b')
+  expect(screen.getByRole('button', { name: 'Month' })).toHaveAttribute('aria-pressed', 'true')
+  expect(screen.getByLabelText('Jump to date')).toHaveValue('2026-05-10')
+})
+
+test('meeting the exact goal shows a success message and unlogged days have no details', () => {
+  render(<App />)
+  fireEvent.click(screen.getByRole('button', { name: 'Day' }))
+  expect(screen.queryByRole('button', { name: /Cai: .*missed/ })).toBeNull()
+  fireEvent.click(screen.getByRole('button', { name: 'Asha: 0 missed days' }))
+  const dialog = within(screen.getByRole('dialog', { name: 'Goal details for Asha' }))
+  expect(dialog.getByText('Goal met on every logged day!')).toBeVisible()
+  expect(dialog.getByText('1 day logged · 0 misses')).toBeVisible()
+  expect(dialog.queryByRole('table')).toBeNull()
+})

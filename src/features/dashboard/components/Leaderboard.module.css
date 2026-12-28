@@ -100,8 +100,6 @@
   outline: none;
 }
 
-.header button:hover { text-decoration: underline; }
-
 .member button::after {
   content: "";
   position: absolute;
@@ -112,7 +110,12 @@
 .name small { display: block; font-size: 12px; font-weight: 500; color: var(--muted); }
 .misses { text-align: center; width: 10%; }
 
-.misses span {
+.misses button {
+  position: relative;
+  z-index: 1;
+  min-height: 32px;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
   display: inline-block;
   background: light-dark(#fff0df, #4c3124);
   color: light-dark(#994708, #ffbf82);
@@ -121,6 +124,9 @@
   font-weight: 700;
   border-radius: 9px;
 }
+
+.header button:hover { text-decoration: underline; }
+.misses button:hover { box-shadow: 0 0 0 2px var(--accent); }
 
 .misses [data-perfect="true"] {
   background: light-dark(#def8ed, #123934);
