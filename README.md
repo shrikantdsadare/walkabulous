@@ -34,3 +34,16 @@ positions. It supports variable durations and month boundaries.
 The sample has no team column or stable participant identifier. Decide how users
 select a team and match returning participants before implementing imports.
 Keep real exports outside the repository.
+
+## Working with Codex
+
+Open this repository as a trusted project in a Codex version supporting custom agents.
+Start a fresh session to load the [nine roles](.codex/agents/) and use the
+[workflow in AGENTS.md](AGENTS.md#agent-workflow). The coordinator selects relevant
+roles for a task. GitHub Actions runs the project checks independently of Codex.
+
+Example request for the next design step
+
+> Ask planner and designer to propose the team dashboard mock using synthetic data.
+> Have architect check how the design handles reports without team identifiers.
+> Return the design and open decisions only.

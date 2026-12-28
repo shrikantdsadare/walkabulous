@@ -34,3 +34,27 @@ Use React, strict TypeScript and npm. Read the relevant feature and tests before
   For UI tests use Testing Library and query by accessible role or visible text.
 - Run `npm run check` before handoff. Report any failures or skipped checks.
   Keep package-lock.json in sync with package.json using npm.
+
+## Agent workflow
+
+The main Codex session coordinates delivery. Use the project agents in `.codex/agents/`
+for substantive changes. Choose roles relevant to the request and respect the requested
+stopping point. A design-only request ends with a design. Handle small edits directly.
+
+1. Ask `planner` for acceptance criteria and a work breakdown. Consult `architect` for
+   contracts or structural changes and `designer` for user-facing flows.
+2. Give each implementer a scope, owned files, acceptance criteria and test expectations.
+   Assign UI to `frontend_engineer`, server work to `backend_engineer` and domain logic,
+   integrations or tooling to `sde`. Parallelize only independent work with disjoint writes.
+3. Integrate the changes. Give `qa` the acceptance criteria and test ownership.
+   Ask `reviewer` to independently inspect the integrated diff against the starting revision.
+   Include `security` for changes affecting user data, imports, access, dependencies or CI.
+4. Evaluate findings against evidence. Return confirmed defects to the owner, add regression
+   coverage, then repeat affected checks and review the fixes. Keep unresolved blockers visible.
+5. Run `npm run check` on the final tree and verify affected user flows. Report results,
+   outstanding issues and checks that could not run. Only claim independent review when
+   it took place. The coordinator owns final delivery and any authorized Git operations.
+
+If custom agents are unavailable, follow the relevant role instructions directly and disclose
+which independent checks were unavailable. Agents should return their work to the coordinator
+without delegating further.
