@@ -1,6 +1,6 @@
 # WalkAbulous architecture
 
-**Approved design baseline** [64288d0](https://github.com/shrikantdsadare/walk-pack/commit/64288d0)
+The approved dashboard design is in commit `64288d0`. Run `git show 64288d0` to review it.
 
 ## Running today
 
