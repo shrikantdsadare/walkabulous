@@ -1,7 +1,8 @@
 import { useState } from 'react'
-import { CalendarDays, ChevronDown, ChevronLeft, ChevronRight, Plus, Upload, UsersRound } from 'lucide-react'
+import { CalendarDays, ChevronDown, ChevronLeft, ChevronRight, Plus, Target, Upload, UsersRound } from 'lucide-react'
 import type { Team } from '../../../shared/types'
 import { report, bounds, type Period } from '../utils/metrics'
+import { GoalEditor } from './GoalEditor'
 import { Metrics } from './Metrics'
 import { Journey } from './Journey'
 import { Activity } from './Activity'
@@ -11,13 +12,16 @@ import s from './Dashboard.module.css'
 interface Props {
   team: Team
   day: string
+  onSaveGoal: (team: Team) => boolean
+  saveError: string
   onDay: (day: string) => void
   onLog: () => void
   onMembers: () => void
   onImport: () => void
 }
 
-export function Dashboard({ team, day, onDay, onLog, onMembers, onImport }: Props) {
+export function Dashboard({ team, day, onSaveGoal, saveError, onDay, onLog, onMembers, onImport }: Props) {
+  const [editing, setEditing] = useState(false)
   const [period, setPeriod] = useState<Period>('Week')
   const [person, filter] = useState('')
   const members = person ? team.members.filter(m => m.id === person) : team.members
@@ -29,6 +33,9 @@ export function Dashboard({ team, day, onDay, onLog, onMembers, onImport }: Prop
     <div className={s.heading}>
       <h1>Team overview{team.id === 'demo' && <span className={s.sample}>Sample</span>}</h1>
       <div>
+        {team.members.length > 0 && <button className="secondary" onClick={() => setEditing(true)}>
+          <Target size={17}/>Set daily goal
+        </button>}
         <button className="secondary" onClick={onLog}><Plus size={18}/>Log steps</button>
         <button className="primary" onClick={onImport}><Upload size={17}/>Import CSV</button>
       </div>
@@ -62,13 +69,15 @@ export function Dashboard({ team, day, onDay, onLog, onMembers, onImport }: Prop
           <ChevronDown size={16}/>
         </label>
       </div>
+      {editing && <GoalEditor team={team} initialPerson={person} onSave={onSaveGoal}
+        error={saveError} close={() => setEditing(false)}/>}
       <Metrics data={data} previous={previous} period={period}/>
       <div className={s.split}>
         <Activity data={data} board={board} dayView={period === 'Day'} person={person} onSelect={filter}/>
         <Journey km={data.km} period={period}/>
       </div>
       <Leaderboard data={board} onSelect={id => { filter(id); window.scrollTo(0, 0) }} onMembers={onMembers}/>
-      <p className={s.note}>Daily average and goal hit rate use recorded member-days only. The leaderboard includes the whole team.
+      <p className={s.note}>Misses count logged days below the daily goal. Unreported days are excluded from averages and goals. The leaderboard includes the whole team.
         Distance assumes 0.75 m per step. India journeys compare straight-line distances.</p>
     </>}
   </div>

@@ -40,7 +40,7 @@ export function label(start: string, end: string, period: Period) {
 
 export function summarize(values: number[], hits: number) {
   const total = values.reduce((a, b) => a + b, 0)
-  return { total, km: total * 0.00075, count: values.length, hits,
+  return { total, km: total * 0.00075, count: values.length, hits, misses: values.length - hits,
     avg: values.length ? Math.round(total / values.length) : 0,
     rate: values.length ? Math.round(100 * hits / values.length) : 0 }
 }

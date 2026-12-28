@@ -1,0 +1,4 @@
+.form, .form label { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); }
+.form label { gap: 7px; font-size: 14px; font-weight: 600; }
+.form p { color: var(--muted); font-size: 14px; line-height: 1.5; }
+.form div { display: flex; gap: 10px; justify-content: flex-end; }

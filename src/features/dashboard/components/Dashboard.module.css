@@ -59,12 +59,13 @@
   .member svg:last-child { right: 7px; }
 }
 
-@media (width <= 550px) {
+@media (width <= 720px) {
   .heading { align-items: start; flex-direction: column; gap: 14px; }
-  .heading div { width: 100%; }
-  .heading button { flex: 1; }
+  .heading div { width: 100%; flex-wrap: wrap; }
+  .heading button { flex: 1; white-space: nowrap; }
   .tabs { flex: 1; }
   .tabs button { flex: 1; padding-inline: 6px; }
+  .heading button:first-child:nth-last-child(3) { flex-basis: 100%; }
   .member { max-width: 45%; }
 }
 

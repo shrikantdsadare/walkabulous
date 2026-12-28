@@ -55,17 +55,18 @@ export function useTeams() {
   }
 
   function save(updated: Team, date?: string) {
-    if (!data) return
+    if (!data) return false
     const teams = data.teams.map(t => t.id === updated.id ? updated : t)
-    if (!persist({ ...data, teams })) return
-    bump(n => n + 1)
+    if (!persist({ ...data, teams })) return false
     if (date) {
+      bump(n => n + 1)
       setDay(date)
       navigate('Dashboard')
       open(null)
       window.scrollTo(0, 0)
       notify(dialog ? 'Report imported' : 'Steps saved')
-    } else notify('Team updated')
+    } else notify(page === 'Dashboard' ? 'Daily goal updated' : 'Team updated')
+    return true
   }
 
   return { team, teams: data?.teams ?? [], day, page, dialog, message, error,

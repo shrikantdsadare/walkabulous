@@ -49,6 +49,10 @@ Use consistent, distinct names for different people. Blank cells preserve previo
 entries. Overlapping values replace previous counts after confirmation. Existing
 goals are retained. New members without a positive goal default to 10,000 steps.
 
+Choose **Set daily goal** on the dashboard to update one walker or all current members.
+The leaderboard shows the daily target and misses for the selected period. Each logged
+day below the target counts once, including zero. A dash means there are no entries.
+
 Daily average and goal hit rate use recorded member-days. Goal changes apply
 retroactively. The chart average uses buckets with data. Period comparisons use
 available records even when a period is incomplete. Estimated distance uses

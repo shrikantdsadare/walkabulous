@@ -109,6 +109,23 @@
 }
 
 .name { overflow-wrap: anywhere; }
+.name small { display: block; font-size: 12px; font-weight: 500; color: var(--muted); }
+.misses { text-align: center; width: 10%; }
+
+.misses span {
+  display: inline-block;
+  background: light-dark(#fff0df, #4c3124);
+  color: light-dark(#994708, #ffbf82);
+  min-width: 30px;
+  padding: 3px 7px;
+  font-weight: 700;
+  border-radius: 9px;
+}
+
+.misses [data-perfect="true"] {
+  background: light-dark(#def8ed, #123934);
+  color: light-dark(#087d5c, #6fe7be);
+}
 
 .avatar {
   display: grid;
@@ -127,9 +144,9 @@
 .board tr:nth-child(6n+4) .avatar { background: #ddebff; color: #2c5bb5; }
 .board tr:nth-child(6n+5) .avatar { background: #ffe3f0; color: #a43671; }
 .board tr:nth-child(6n) .avatar { background: #fff2c6; color: #91600c; }
-.total { width: 17%; font-weight: 700; }
-.average, .distance { width: 14%; color: var(--muted); }
-.hit { width: 18%; }
+.total { width: 14%; font-weight: 700; }
+.average, .distance { width: 12%; color: var(--muted); }
+.hit { width: 16%; }
 .arrow { width: 5%; color: #8990a6; text-align: center; }
 .rate { font-weight: 600; font-size: 13px; }
 
@@ -156,6 +173,7 @@
 
 @media (width <= 680px) {
   .distance { display: none; }
+  .misses { width: 16%; }
   .header { padding: 12px 14px; }
   .header h2 { font-size: 17px; gap: 6px; }
   .header button { font-size: 12px; }
@@ -172,9 +190,17 @@
   .avatar { flex-basis: 28px; height: 28px; font-size: 11px; }
 }
 
-@media (width <= 410px) {
+@media (width <= 490px) {
   .avatar { display: none; }
   .header button svg { display: none; }
   .rank { width: 13%; }
-  .total { width: 24%; }
+  .total { width: 21%; }
+  .misses { width: 18%; }
+  .arrow { display: none; }
+  .name small { font-size: 10px; }
+}
+
+@media (width <= 390px) {
+  .total { width: 25%; font-size: 11px; }
+  .hit { width: 17%; }
 }

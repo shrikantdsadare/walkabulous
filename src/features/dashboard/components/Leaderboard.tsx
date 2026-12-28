@@ -37,6 +37,7 @@ export function Leaderboard({ data, onSelect, onMembers }: Props) {
             <tr>
               <th scope="col" className={s.rank}>Rank</th>
               <th scope="col" className={s.member}>Member</th>
+              <th scope="col" className={s.misses}>Misses</th>
               <th scope="col" className={s.total}>Total steps</th>
               <th scope="col" className={s.average}>Daily avg</th>
               <th scope="col" className={s.distance}>Distance</th>
@@ -45,15 +46,19 @@ export function Leaderboard({ data, onSelect, onMembers }: Props) {
             </tr>
           </thead>
           <tbody>
-            {data.rows.map(({ member, count, total, km, avg, rate, hits }, index) => (
+            {data.rows.map(({ member, count, total, km, avg, rate, hits, misses }, index) => (
               <tr key={member.id}>
                 <td className={s.rank}><span data-place={places[index]}>{places[index]}</span></td>
                 <th scope="row" className={s.member}>
                   <button type="button" onClick={() => onSelect(member.id)} aria-label={`View ${member.name}`}>
                     <span className={s.avatar} aria-hidden="true">{initials(member.name)}</span>
-                    <span className={s.name}>{member.name}</span>
+                    <span className={s.name}>{member.name}<small>Goal {num(member.goal)}</small></span>
                   </button>
                 </th>
+                <td className={s.misses}>
+                  {count ? <span data-perfect={misses === 0}
+                    title={`${misses} misses in ${count} logged days`}>{misses}</span> : '—'}
+                </td>
                 <td className={s.total}>{count ? num(total) : '—'}</td>
                 <td className={s.average}>{count ? num(avg) : '—'}</td>
                 <td className={s.distance}>{count ? `${num(km)} km` : '—'}</td>
