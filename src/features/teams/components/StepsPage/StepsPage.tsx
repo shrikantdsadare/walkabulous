@@ -5,7 +5,7 @@ import { moveDay, validCount } from '../../utils/entries'
 import css from './StepsPage.module.css'
 
 export function StepsPage(props: TeamPageProps) {
-  const { team, onImport } = props
+  const { team, onImport, busy } = props
   const { day, setDay, validDay, valueFor, update, save, discard, invalidDay, editCount } = useSteps(props)
   return (
     <section className={css.page}>
@@ -14,14 +14,14 @@ export function StepsPage(props: TeamPageProps) {
           <h1>Step log</h1>
           <p>Add or correct daily counts for {team.name}.</p>
         </div>
-        <button className="secondary" onClick={onImport} disabled={!!editCount}>
+        {onImport && <button className="secondary" onClick={onImport} disabled={!!editCount}>
           <Upload size={17} /> Import CSV
-        </button>
+        </button>}
       </header>
       {!team.members.length ? (
-        <div className={css.empty}>Add a member in Members or import a CSV to start logging steps.</div>
+        <div className={css.empty}>Add a member in Members{onImport && ' or import a CSV'} to start logging steps.</div>
       ) : (
-        <form className={css.card} onSubmit={event => { event.preventDefault(); save() }}>
+        <form inert={busy} className={css.card} onSubmit={event => { event.preventDefault(); save() }}>
           <header className={css.controls}>
             <h2>Daily entries</h2>
             <div className={css.date}>

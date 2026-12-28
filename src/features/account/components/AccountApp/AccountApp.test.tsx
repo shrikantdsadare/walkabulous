@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, within } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, expect, test, vi } from 'vitest'
 import { AccountApp } from './AccountApp'
 
@@ -107,4 +107,70 @@ test.each([null, 'session-b'])('clears account on another tab’s session event 
   act(() => receive({ data: tag }))
   expect(screen.queryByRole('dialog')).toBeNull()
   expect(screen.queryByRole('combobox')).toBeNull()
+})
+
+const day = '2026-09-10'
+const tracked = { ...team, members: [{ ...walker, steps: { [day]: 1800 } }] }
+
+test('online dashboard patches the whole team goal and shows saved steps without CSV import', async () => {
+  const fetch = setup(session(), ok({ teams: [tracked] }),
+    ok({ ...tracked, revision: 4, members: [{ ...tracked.members[0], goal: 5000 }] }))
+  await click('Set daily goal')
+  expect(screen.queryByText('Import CSV')).toBeNull()
+  fireEvent.change(screen.getByRole('spinbutton'), { target: { value: '5000' } })
+  await click('Save goal')
+  await screen.findByText('Team overview')
+  expect(fetch).toHaveBeenLastCalledWith('/api/v1/teams/one/goals', expect.objectContaining({
+    method: 'PATCH', body: JSON.stringify({ revision: 3, walkerId: null, goal: 5000 }),
+  }))
+})
+
+test('reviews a conflicting online step before explicitly saving the retained zero', async () => {
+  const updated = (steps: number) => ({ ...tracked, revision: 4, members: [{ ...walker, steps: { [day]: steps } }] })
+  const fetch = setup(session(), ok({ teams: [tracked] }), Response.json({ error: 'stale' }, { status: 412 }),
+    ok({ teams: [updated(700)] }), ok(updated(0)))
+  await click('Step log')
+  fireEvent.change(screen.getByLabelText('Uma'), { target: { value: '0' } })
+  expect(screen.getByRole('button', { name: 'Create team' })).toBeDisabled()
+  await click('Save steps')
+  const review = await screen.findByRole('dialog', { name: 'Review changes' })
+  expect(within(review).getByText('700')).toBeVisible()
+  await click('Return to draft')
+  expect(screen.getByLabelText('Uma')).toHaveValue('0')
+  expect(fetch).toHaveBeenCalledTimes(4)
+  await click('Save steps')
+  await screen.findByText('Team overview')
+  expect(fetch).toHaveBeenLastCalledWith('/api/v1/teams/one/entries', expect.objectContaining({
+    method: 'PATCH', headers: expect.objectContaining({ 'X-Session-Tag': 'session-a' }),
+    body: JSON.stringify({ revision: 4, entries: [{ walkerId: walker.id, date: day, steps: 0 }] }),
+  }))
+})
+
+test('a transient session check failure protects the draft until the same session returns', async () => {
+  setup(session(), ok({ teams: [tracked] }), Response.json({}, { status: 503 }), session())
+  await click('Step log')
+  fireEvent.change(screen.getByLabelText('Uma'), { target: { value: '3456' } })
+  fireEvent(window, new Event('focus'))
+  await click('Retry connection')
+  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+  expect(screen.getByLabelText('Uma')).toHaveValue('3456')
+})
+
+test('a late conflict response cannot display private details over a paused session', async () => {
+  let resolve!: (response: Response) => void
+  const conflict = new Promise<Response>(done => { resolve = done })
+  const fetch = setup(session(), ok({ teams: [tracked] }))
+  fetch.mockReturnValueOnce(conflict)
+    .mockResolvedValueOnce(Response.json({}, { status: 503 }))
+    .mockResolvedValueOnce(ok({ teams: [{ ...tracked, revision: 4 }] }))
+    .mockResolvedValueOnce(session())
+  await click('Step log')
+  fireEvent.change(screen.getByLabelText('Uma'), { target: { value: '3456' } })
+  await click('Save steps')
+  fireEvent(window, new Event('focus'))
+  await screen.findByRole('dialog', { name: 'Session paused' })
+  await act(async () => resolve(Response.json({}, { status: 412 })))
+  expect(screen.queryByRole('dialog', { name: 'Review changes' })).toBeNull()
+  await click('Retry connection')
+  expect(await screen.findByRole('dialog', { name: 'Review changes' })).toBeVisible()
 })

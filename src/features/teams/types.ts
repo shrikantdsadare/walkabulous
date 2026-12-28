@@ -4,7 +4,8 @@ export type TeamPageProps = {
   team: Team
   day: string
   onSave: (team: Team, day?: string) => void
-  onImport: () => void
+  busy?: boolean
+  onImport?: () => void
   teamNames?: string[]
   onDirtyChange?: (dirty: boolean) => void
 }

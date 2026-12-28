@@ -78,3 +78,14 @@ test('protects pending edits on navigation and removes the guard after leaving',
   expect(onDirtyChange).toHaveBeenLastCalledWith(false)
   expect(window.dispatchEvent(new Event('beforeunload', { cancelable: true }))).toBe(true)
 })
+
+test('never keeps a numerically unchanged entry as a hidden pending edit', () => {
+  const { asha, bob, save, onDirtyChange } = openLog()
+  fireEvent.change(asha, { target: { value: '08800' } })
+  expect(save).toBeDisabled()
+  expect(onDirtyChange).toHaveBeenLastCalledWith(false)
+  expect(asha).toHaveValue('8800')
+  fireEvent.change(bob, { target: { value: '00' } })
+  expect(save).toBeEnabled()
+  expect(onDirtyChange).toHaveBeenLastCalledWith(true)
+})

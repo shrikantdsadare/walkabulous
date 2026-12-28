@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import type { Member } from '../../../shared/types'
+import type { Member } from '../types'
 import { bounds, report } from './metrics'
 
 const members: Member[] = [

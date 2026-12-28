@@ -14,10 +14,7 @@ interface Props {
 }
 
 export function MissedDays({ walker, period, close }: Props) {
-  const { member, missedDays, count } = walker
-  const days = [...missedDays].sort((a, b) => b.date.localeCompare(a.date))
-  const total = days.reduce((sum, day) => sum + day.shortfall, 0)
-
+  const { member, missedDays: days, count, shortfall: total } = walker
   return <Modal title={`Goal details for ${member.name}`} close={close}>
     <div className={s.panel}>
       <h2>{member.name}</h2>

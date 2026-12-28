@@ -26,3 +26,21 @@ export function applyEntries(team: Team, drafts: Drafts) {
   })
   return { ...team, members }
 }
+
+export function changedEntry(saved: number | undefined, value: string) {
+  const count = value === '' ? undefined : Number(value)
+  return !validCount(value) || saved !== count
+}
+
+export function rebaseDrafts(team: Team, drafts: Drafts) {
+  const remaining: Drafts = {}
+  for (const member of team.members) {
+    const edits = drafts[member.id]
+    if (edits) {
+      remaining[member.id] = Object.fromEntries(
+        Object.entries(edits).filter(([day, value]) => changedEntry(member.steps[day], value)),
+      )
+    }
+  }
+  return remaining
+}

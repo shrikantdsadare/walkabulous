@@ -4,7 +4,15 @@ import { normalizeName } from '../../src/shared/utils/names.ts'
 
 type Snapshot = Team & { revision: number }
 
+interface Entry {
+  walkerId: string
+  date: string
+  steps: number | null
+}
+
 export type Change =
+  | { kind: 'entries', teamId: string, revision: number, entries: Entry[] }
+  | { kind: 'goals', teamId: string, revision: number, walkerId: string | null, goal: number }
   | { kind: 'create', name: string }
   | { kind: 'rename', teamId: string, revision: number, name: string }
   | { kind: 'walker', teamId: string, revision: number, name: string, goal: number, walkerId?: string }
@@ -18,18 +26,32 @@ export class TeamError extends Error {
   }
 }
 
-export async function ownedTeams(db: Pool | PoolClient, accountId: string, teamId?: string) {
+interface ReportWindow {
+  start: string
+  end: string
+  walkerId?: string
+}
+
+export async function ownedTeams(db: Pool | PoolClient, accountId: string,
+  teamId?: string, window?: ReportWindow) {
   const result = await db.query<Snapshot>(`
     SELECT t.id, t.name, t.revision,
            COALESCE(json_agg(json_build_object(
-             'id', w.id, 'name', w.name, 'goal', w.goal, 'steps', '{}'::json
+             'id', w.id, 'name', w.name, 'goal', w.goal, 'steps', COALESCE((
+               SELECT json_object_agg(to_char(e.day, 'YYYY-MM-DD'), e.steps)
+               FROM daily_entries e WHERE e.team_id = w.team_id AND e.walker_id = w.id
+                 AND e.day BETWEEN $3::date AND $4::date
+             ), '{}'::json)
            ) ORDER BY w.created_at, w.id) FILTER (WHERE w.id IS NOT NULL), '[]'::json) AS members
     FROM teams t
     JOIN team_access a ON a.team_id = t.id
-    LEFT JOIN walkers w ON w.team_id = t.id
+    LEFT JOIN walkers w ON w.team_id = t.id AND ($5::uuid IS NULL OR w.id = $5)
     WHERE a.account_id = $1 AND a.role = 'owner' AND ($2::uuid IS NULL OR t.id = $2)
     GROUP BY t.id
-    ORDER BY t.created_at, t.id`, [accountId, teamId ?? null])
+    ORDER BY t.created_at, t.id`, [
+    accountId, teamId ?? null, window?.start ?? '0001-01-01', window?.end ?? '9999-12-31',
+    window?.walkerId ?? null,
+  ])
   return result.rows
 }
 
@@ -65,10 +87,41 @@ async function changeWalker(client: PoolClient, change: Extract<Change, { kind: 
   }
 }
 
+async function changeEntries(client: PoolClient, accountId: string, teamId: string, entries: Entry[]) {
+  // Validate the whole batch before writing, including walkers referenced only by deletions.
+  const walkerIds = new Set(entries.map(entry => entry.walkerId))
+  const walkers = await client.query(
+    'SELECT id FROM walkers WHERE team_id = $1 AND id = ANY($2::uuid[]) FOR KEY SHARE',
+    [teamId, [...walkerIds]],
+  )
+  if (walkers.rowCount !== walkerIds.size) throw new TeamError(404, 'Walker not found.')
+
+  const clears = entries.filter(entry => entry.steps === null)
+  if (clears.length) {
+    await client.query(`
+      DELETE FROM daily_entries e
+      USING json_to_recordset($2::json) AS cell("walkerId" uuid, date date)
+      WHERE e.team_id = $1 AND e.walker_id = cell."walkerId" AND e.day = cell.date`,
+    [teamId, JSON.stringify(clears)])
+  }
+
+  const writes = entries.filter(entry => entry.steps !== null)
+  if (writes.length) {
+    await client.query(`
+      INSERT INTO daily_entries (team_id, walker_id, day, steps, source, updated_by)
+      SELECT $1, cell."walkerId", cell.date, cell.steps, 'manual', $3
+      FROM json_to_recordset($2::json) AS cell("walkerId" uuid, date date, steps integer)
+      ON CONFLICT (team_id, walker_id, day) DO UPDATE
+        SET steps = excluded.steps, source = excluded.source,
+            updated_by = excluded.updated_by, updated_at = now()`,
+    [teamId, JSON.stringify(writes), accountId])
+  }
+}
+
 async function applyChange(client: PoolClient, accountId: string, change: Change) {
   // Serialize naming decisions even when the owner has no teams to lock yet.
-  if (change.kind !== 'walker') {
-    const account = await client.query('SELECT id FROM accounts WHERE id = $1 FOR UPDATE', [accountId])
+  if (change.kind === 'create' || change.kind === 'rename') {
+    const account = await client.query('SELECT id FROM accounts WHERE id = $1 FOR NO KEY UPDATE', [accountId])
     if (!account.rowCount) throw new TeamError(404, 'Account not found.')
   }
 
@@ -96,6 +149,17 @@ async function applyChange(client: PoolClient, accountId: string, change: Change
   if (change.kind === 'rename') {
     await checkName(client, accountId, change.name, teamId)
     await client.query('UPDATE teams SET name = $2 WHERE id = $1', [teamId, change.name])
+  } else if (change.kind === 'entries') {
+    await changeEntries(client, accountId, teamId, change.entries)
+  } else if (change.kind === 'goals') {
+    const result = await client.query(
+      'UPDATE walkers SET goal = $3 WHERE team_id = $1 AND ($2::uuid IS NULL OR id = $2)',
+      [teamId, change.walkerId, change.goal],
+    )
+    if (!result.rowCount) {
+      if (change.walkerId) throw new TeamError(404, 'Walker not found.')
+      throw new TeamError(422, 'Add a walker before setting goals.')
+    }
   } else {
     await changeWalker(client, change)
   }

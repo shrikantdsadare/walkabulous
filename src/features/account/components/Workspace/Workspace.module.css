@@ -1,0 +1,77 @@
+.card {
+  background: var(--surface);
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  margin-bottom: 24px;
+}
+
+.empty {
+  padding: 52px 20px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.tools, .rename {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.row button {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+}
+
+.tools { flex-wrap: wrap; padding: 22px; }
+.tools select { max-width: min(360px, 100%); font-weight: 650; }
+.rename { font-size: 14px; color: var(--accent); margin-right: auto; gap: 6px; }
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max(80px, 22%) 36px;
+  gap: 8px;
+  align-items: center;
+  padding: 14px 22px;
+  border-top: 1px solid var(--border);
+  font-size: 15px;
+}
+
+.row:nth-child(3) { font-size: 13px; background: var(--subtle); color: var(--muted); }
+
+@media (width <= 640px) {
+  .tools { padding: 16px; }
+  .tools select { max-width: 100%; width: 100%; }
+  .row { padding: 12px; }
+  .rename { font-size: 13px; }
+}
+
+.tools + .tools { border-top: 1px solid var(--border); }
+
+.nav {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--subtle);
+}
+
+.nav button {
+  font-size: 14px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  color: var(--muted);
+}
+
+.row button:hover { background: var(--accent-soft); color: var(--accent); }
+.nav button[aria-current] { background: var(--accent-soft); color: var(--accent); }
+
+@media (width <= 820px) {
+  .nav { width: 100%; justify-content: space-around; }
+  .nav button { padding-inline: 4px; font-size: 12px; }
+  .tools select { width: 100%; max-width: 100%; }
+}

@@ -1,0 +1,11 @@
+.lock {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 24px;
+  width: min(92vw, 420px);
+}
+
+.lock::backdrop { background: var(--surface, white); }
+.lock p { margin-block: 16px; line-height: 1.5; }

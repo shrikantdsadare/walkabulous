@@ -1,7 +1,7 @@
 # Walk Pack
 
 Walk Pack is a React app for exploring group step reports. The dashboard at `/` uses
-browser storage. The Node server also provides private, account-based team management
+browser storage. The Node server also provides private, account-based dashboards and team management
 at `/account`. These two sets of teams remain separate.
 
 ## Local dashboard
@@ -48,7 +48,15 @@ See [AGENTS.md](AGENTS.md) for feature ownership, styling and testing convention
 
 Run `npm run dev:account` as a non-root user. Open http://127.0.0.1:3100/account,
 choose **Sign in** and select demo A or B. Create and rename teams, add walkers and
-edit their names and individual goals. Sign out and switch accounts to check isolation.
+edit their names and individual goals. Use **Step log** to record or correct multiple
+days in one save (up to 1,000 changes). Zero counts as a recorded day. Clearing a
+previous entry removes it. The dashboard shows day, week, month and year results.
+Filter by member or select a missed-day count for dates and shortfalls. Setting a goal
+for one person or all current members recalculates historical results.
+
+If another tab has saved changes, compare the latest values with your edits before
+retrying. Sign out and switch accounts to check isolation. CSV import is currently
+available only in the local dashboard. No local names or steps transfer automatically.
 The development server uses a temporary PostgreSQL cluster and synthetic identities.
 Use sample data only. Stopping it discards all demo rosters. This command builds once.
 The standard Vite development server runs the local dashboard alone.

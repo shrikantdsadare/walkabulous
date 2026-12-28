@@ -6,6 +6,7 @@ import type { Pool } from 'pg'
 import { fileURLToPath } from 'node:url'
 import { sessionRoutes, type SignIn } from './auth/session.ts'
 import { registerTeams } from './teams/index.ts'
+import { registerReports } from './reports/index.ts'
 
 export function buildServer(pool: Pool, origin: string,
   identity: (app: FastifyInstance, signIn: SignIn) => void, serveUi = false) {
@@ -32,6 +33,7 @@ export function buildServer(pool: Pool, origin: string,
         }
       })
       await registerTeams(teams, pool)
+      registerReports(teams, pool)
     })
   })
   if (serveUi) {

@@ -1,11 +1,16 @@
 import { useState, useEffect } from 'react'
 import type { Member } from '../../../shared/types'
 import type { TeamPageProps } from '../types'
-import { applyEntries, validCount, type Drafts } from '../utils/entries'
+import { applyEntries, changedEntry, rebaseDrafts, validCount, type Drafts } from '../utils/entries'
 
 export function useSteps({ team, day: initialDay, onSave, onDirtyChange }: TeamPageProps) {
   const [day, setDay] = useState(initialDay)
   const [drafts, setDrafts] = useState<Drafts>({})
+  const [base, setBase] = useState(team)
+  if (team !== base) {
+    setBase(team)
+    setDrafts(rebaseDrafts(team, drafts))
+  }
   const entries = Object.values(drafts).flatMap(changed => Object.entries(changed))
   const invalidDay = entries.find(([, value]) => !validCount(value))?.[0]
   const cleared = entries.filter(([, value]) => value === '').length
@@ -33,8 +38,8 @@ export function useSteps({ team, day: initialDay, onSave, onDirtyChange }: TeamP
 
   function update(member: Member, value: string) {
     const changes = { ...drafts[member.id] }
-    if (value === String(member.steps[day] ?? '')) delete changes[day]
-    else changes[day] = value
+    if (changedEntry(member.steps[day], value)) changes[day] = value
+    else delete changes[day]
     setDrafts({ ...drafts, [member.id]: changes })
   }
 

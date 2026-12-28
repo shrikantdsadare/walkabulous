@@ -25,7 +25,7 @@ export function App() {
           <button onClick={() => state.notify('')} aria-label="Dismiss"><X size={16}/></button>
         </div>}
         {page === 'Dashboard' && <Dashboard key={team.id + state.revision} team={team} day={day}
-          onSaveGoal={save} saveError={error} onDay={state.setDay} onImport={props.onImport} onLog={() => state.go('Step log')}
+          onSaveGoal={updated => save(updated)} saveError={error} onDay={state.setDay} onImport={props.onImport} onLog={() => state.go('Step log')}
           onMembers={() => state.go('Members')}/>}
         {page === 'Step log' && <StepsPage onDirtyChange={state.setDirty} key={team.id} {...props}/>}
         {page === 'Members' && <TeamPage key={team.id} {...props} teamNames={teams.map(t => t.name)}/>}

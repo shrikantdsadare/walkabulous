@@ -1,10 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { request, RequestError, saveRoster, type Roster, type Edit } from '../services/roster'
 
+import type { Patch } from '../utils/changes'
+
 type Session = { signedIn: boolean, sessionTag?: string }
 const loadTeams = (tag: string) => request<{ teams: Roster[] }>('teams', tag)
 
 export function useAccount() {
+  const [locked, setLocked] = useState(false)
+  const [review, setReview] = useState<{ latest: Roster, patch: Patch } | null>(null)
   const [teams, setTeams] = useState<Roster[]>([])
   const [active, setActive] = useState('')
   const [status, setStatus] = useState<'loading' | 'guest' | 'ready' | 'failed'>('loading')
@@ -18,6 +22,8 @@ export function useAccount() {
 
   const clear = useCallback((message = '') => {
     tag.current = ''
+    setLocked(false)
+    setReview(null)
     setTeams([])
     setActive('')
     setEdit(null)
@@ -26,6 +32,16 @@ export function useAccount() {
     setBusy(false)
     setStatus('guest')
   }, [])
+
+  const checkSession = useCallback(async () => {
+    const current = tag.current
+    if (!current) return
+    const session = await request<Session>('session').catch(() => null)
+    if (current !== tag.current) return
+    if (!session) setLocked(true)
+    else if (!session.signedIn || session.sessionTag !== current) clear('Please sign in again.')
+    else setLocked(false)
+  }, [clear])
 
   useEffect(() => {
     let disposed = false
@@ -55,14 +71,6 @@ export function useAccount() {
       }
     }
 
-    async function checkSession() {
-      const current = tag.current
-      if (!current) return
-      const session = await request<Session>('session').catch(() => null)
-      if (disposed || current !== tag.current) return
-      if (!session?.signedIn || session.sessionTag !== current) clear('Please sign in again.')
-    }
-
     function restore(event: PageTransitionEvent) {
       if (event.persisted) window.location.reload()
     }
@@ -76,13 +84,56 @@ export function useAccount() {
       window.removeEventListener('pageshow', restore)
       window.removeEventListener('focus', checkSession)
     }
-  }, [clear])
+  }, [clear, checkSession])
 
   function open(next: Edit | null) {
     if (busy) return
     setConflict(null)
     setError('')
     setEdit(next)
+  }
+
+  async function patchTeam(patch: Patch) {
+    const current = tag.current
+    if (!team || busy || !current || review) return false
+    const path = 'entries' in patch ? 'entries' : 'goals'
+    if ('entries' in patch && patch.entries.length > 1000) {
+      setError('Save up to 1,000 entries at a time. Revert some edits to continue.')
+      return false
+    }
+    if ('entries' in patch && !patch.entries.length) return true
+    setBusy(true)
+    setError('')
+    try {
+      try {
+        const updated = await request<Roster>('teams/' + encodeURIComponent(team.id) + '/' + path,
+          current, 'PATCH', { revision: team.revision, ...patch })
+        if (current !== tag.current) return false
+        setTeams(teams.map(item => item.id === updated.id ? updated : item))
+        return true
+      } catch (e) {
+        if (current !== tag.current) return false
+        if (!(e instanceof RequestError) || e.status !== 412) throw e
+        const { teams } = await loadTeams(current)
+        if (current !== tag.current) return false
+        const latest = teams.find(t => t.id === team.id)
+        if (!latest) setError('This team is unavailable. Cancel your edits and reload.')
+        else setReview({ latest, patch })
+      }
+    } catch (e) {
+      if (current !== tag.current) return false
+      if (e instanceof RequestError && e.status === 401) clear('Your session has expired. Sign in again.')
+      else setError(e instanceof RequestError ? e.message : 'Connection failed. Please try again.')
+    } finally {
+      if (current === tag.current) setBusy(false)
+    }
+    return false
+  }
+
+  function closeReview() {
+    if (!review) return
+    setTeams(teams.map(item => item.id === review.latest.id ? review.latest : item))
+    setReview(null)
   }
 
   async function submit(name?: string, goal = 0) {
@@ -131,5 +182,8 @@ export function useAccount() {
     }
   }
 
-  return { teams, team, setActive, status, error, edit, open, busy, submit, conflict }
+  return {
+    teams, team, setActive, patchTeam, review, closeReview, status, error, edit, open, busy,
+    submit, conflict, locked, checkSession,
+  }
 }

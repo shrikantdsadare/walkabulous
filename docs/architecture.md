@@ -24,13 +24,13 @@ flowchart LR
   A missing store opens a synthetic sample. Invalid data fails closed. A write compares
   the last raw snapshot with storage and returns saved, conflict or unavailable.
   Simultaneous tabs can still race between the comparison and write.
-- The [report calculation](../src/features/dashboard/utils/metrics.ts) derives the leaderboard,
+- The [report calculation](../src/shared/utils/metrics.ts) derives the leaderboard,
   daily shortfalls and chart buckets from the same records. The app stores only the inputs.
   Theme preference is local and independent of the team snapshot.
 
 ## Account teams today
 
-The Node service also serves `/account`. Its React feature reads only the private roster API.
+The Node service also serves `/account`. Its React feature uses the private team API.
 The original dashboard never sends browser teams to this service. The two modes share theme
 preference. An account can own many teams and each team has exactly one owner.
 
@@ -42,8 +42,33 @@ preference. An account can own many teams and each team has exactly one owner.
   session. Mutations also require the configured origin and `X-Walk-Pack: 1`.
 - The [initial migration](../server/migrations/001_roster.sql) and [routes](../server/teams/index.ts)
   cover team list, creation, detail, rename and walker creation and updates with goals.
+  The [daily entries migration](../server/migrations/002_entries.sql) adds manual logging.
+  Existing installations must rerun `npm run migrate` before starting the new version.
   Revisions protect existing teams. [Setup instructions](../README.md#account-teams) cover
   the temporary demo and production configuration.
+
+### Account reporting
+
+The React dashboard and [report API](../server/reports/index.ts) use the same
+[calendar and metrics code](../src/shared/utils/metrics.ts). React works from the
+authenticated team snapshots held in memory, so changing a filter or opening a missed-day
+dialog reads the same revision as the chart. Refresh to see edits from other sessions.
+List and save responses include the full history for the returned teams. Measure response
+size and switch to paginated history before onboarding large accounts.
+
+Under `/api/v1/teams/{teamId}` the current API supports these operations.
+
+| Request | Fields and response |
+| --- | --- |
+| PATCH /entries | Send revision and 1–1,000 unique entries with walkerId, date and steps. Null clears a cell. The request limit is 128 KiB. |
+| PATCH /goals | Send revision, goal and walkerId. An explicit null walkerId updates all current members. |
+| GET /report | Send day (YYYY-MM-DD), period (Day, Week, Month, Year) and optional walkerId as query parameters. Returns current, previous, standings and revision. |
+| GET /walkers/{walkerId}/misses | Send day and period. Returns logged misses newest first, individual and total shortfalls, and revision. |
+
+Report queries load only the corresponding date ranges, including the previous period for
+comparison. Miss detail queries also restrict the walker. Writes return the updated team
+after a single revision increment. A stale revision returns 412 and the UI preserves the
+draft for comparison. Invalid batches fail as a whole.
 
 ## Target shared version
 
@@ -141,7 +166,7 @@ Return 422 with field or row errors for invalid input. No partial writes.
 1. **Complete** — Isolate browser persistence and protect the approved behavior with tests.
 2. **Complete** — Implement a private owner-only team and roster with sign-in, migrations,
    revision checks and cross-team access tests. Keep the local prototype available separately.
-3. **Next** — Add manual entries, bulk goal changes and read-only reports. Move the pure calculation code to a
+3. **Complete** — Add manual entries, bulk goal changes and read-only reports. Move the pure calculation code to a
    shared domain module and run the same synthetic fixtures against both implementations.
-4. Add preview and commit, opt-in migration and restore tests. Exercise concurrent edits,
+4. **Next** — Add preview and commit, opt-in migration and restore tests. Exercise concurrent edits,
    duplicate submissions, rollback, missing days and mismatched team IDs before inviting users.

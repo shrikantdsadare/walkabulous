@@ -16,8 +16,8 @@ async function start() {
   oidc.enableNonRepudiationChecks(config)
   const pool = connectDatabase()
   try {
-    const schema = await pool.query("SELECT 1 FROM migrations WHERE name = '001_roster.sql'")
-    if (!schema.rowCount) throw new Error('Migration required')
+    const schema = await pool.query("SELECT 1 FROM migrations WHERE name IN ('001_roster.sql', '002_entries.sql')")
+    if (schema.rowCount !== 2) throw new Error('Migration required')
     const app = buildServer(pool, origin, (api, signIn) =>
       registerOidc(api, pool, origin, signIn, config), true)
     app.addHook('onClose', async () => pool.end())

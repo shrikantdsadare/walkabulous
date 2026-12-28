@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { CalendarDays, ChevronDown, ChevronLeft, ChevronRight, Plus, Target, Upload, UsersRound } from 'lucide-react'
 import type { Team } from '../../../shared/types'
-import { report, bounds, type Period } from '../utils/metrics'
+import { dashboardReports, bounds, type Period } from '../utils/metrics'
 import { GoalEditor } from './GoalEditor'
 import { Metrics } from './Metrics'
 import { Journey } from './Journey'
@@ -12,22 +12,19 @@ import s from './Dashboard.module.css'
 interface Props {
   team: Team
   day: string
-  onSaveGoal: (team: Team) => boolean
+  onSaveGoal: (team: Team, person: string, goal: number) => boolean | Promise<boolean>
   saveError: string
   onDay: (day: string) => void
   onLog: () => void
   onMembers: () => void
-  onImport: () => void
+  onImport?: () => void
 }
 
 export function Dashboard({ team, day, onSaveGoal, saveError, onDay, onLog, onMembers, onImport }: Props) {
   const [editing, setEditing] = useState(false)
   const [period, setPeriod] = useState<Period>('Week')
   const [person, filter] = useState('')
-  const members = person ? team.members.filter(m => m.id === person) : team.members
-  const data = report(members, day, period)
-  const previous = report(members, day, period, -1)
-  const board = person ? report(team.members, day, period) : data
+  const { data, previous, board } = dashboardReports(team.members, day, period, person)
 
   return <div className={s.page}>
     <div className={s.heading}>
@@ -37,12 +34,12 @@ export function Dashboard({ team, day, onSaveGoal, saveError, onDay, onLog, onMe
           <Target size={17}/>Set daily goal
         </button>}
         <button className="secondary" onClick={onLog}><Plus size={18}/>Log steps</button>
-        <button className="primary" onClick={onImport}><Upload size={17}/>Import CSV</button>
+        {onImport && <button className="primary" onClick={onImport}><Upload size={17}/>Import CSV</button>}
       </div>
     </div>
     {!team.members.length ? <section className={s.blank}>
       <UsersRound size={36}/><h2>Welcome to {team.name}</h2>
-      <p>Import a group CSV to create your roster and see your first report, or add members yourself.</p>
+      <p>{onImport ? 'Import a group CSV to create your roster and see your first report, or add members yourself.' : 'Add members to start logging steps.'}</p>
       <button className="secondary" onClick={onMembers}><Plus size={16}/>Add members</button>
     </section> : <>
       <div className={s.filters}>
