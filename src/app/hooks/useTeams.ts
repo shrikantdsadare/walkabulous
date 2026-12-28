@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { Team } from '../../shared/types'
-import { key, latest, load, type Store } from '../utils/teams'
+import { latest } from '../utils/teams'
+import { load, saveStore, type Store } from '../storage/localTeams'
 
 export type Page = 'Dashboard' | 'Step log' | 'Members'
 export type Dialog = 'Create team' | 'Import CSV'
@@ -26,20 +27,17 @@ export function useTeams() {
   }
 
   function persist(next: Store) {
-    try {
-      if (localStorage.getItem(key) !== snapshot?.raw) {
-        fail('Team data changed in another tab. Reload before saving to avoid overwriting changes.')
-        return false
-      }
-      const raw = JSON.stringify(next)
-      localStorage.setItem(key, raw)
-      setSnapshot({ data: next, raw })
-      fail('')
-      return true
-    } catch {
-      fail('Could not save. Check browser storage space and permissions.')
+    if (!snapshot) return false
+    const result = saveStore(snapshot, next)
+    if (result.status !== 'saved') {
+      fail(result.status === 'conflict'
+        ? 'Team data changed in another tab. Reload before saving to avoid overwriting changes.'
+        : 'Could not save. Check browser storage space and permissions.')
       return false
     }
+    setSnapshot(result.snapshot)
+    fail('')
+    return true
   }
 
   function choose(next: Team, create = false) {

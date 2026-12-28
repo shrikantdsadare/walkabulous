@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { App } from './App'
-import { key } from './utils/teams'
+import { key } from './storage/localTeams'
 
 beforeEach(() => {
   vi.stubGlobal('scrollTo', vi.fn())

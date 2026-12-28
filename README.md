@@ -17,6 +17,8 @@ The app stores names, goals and daily counts in localStorage on the current brow
 and origin. Anyone using that browser profile can access them. There are no accounts,
 cloud sync or backups. Keep original exports and avoid shared devices.
 
+See the [architecture and rollout plan](docs/architecture.md) for current storage, shared access and migration.
+
 ## Local development
 
 Use Node.js 24 and npm. Run these commands from the repository root.
