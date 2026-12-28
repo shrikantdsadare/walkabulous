@@ -19,13 +19,15 @@ async function checkPages(team: Team, period: Period) {
   const doc = await PDFDocument.load(bytes, { throwOnInvalidObject: true })
   expect(doc.getPageCount()).toBe(team.members.length + 1)
   const logos = new Set<string>()
+  const data = report(team.members, day, period)
+  const totals = [data.total, ...data.rows.map(row => row.total)]
   for (const [index, page] of doc.getPages().entries()) {
     expect(page.getWidth()).toBeCloseTo(PageSizes.A4[0])
     if (index === 0 && team.members.length > 14) expect(page.getHeight()).toBeGreaterThan(PageSizes.A4[1])
     else expect(page.getHeight()).toBeCloseTo(PageSizes.A4[1])
     expect(page.node.Contents()).toBeDefined()
     const images = page.node.normalizedEntries().XObject.values()
-    expect(images).toHaveLength(1)
+    expect(images).toHaveLength(totals[index] ? 2 : 1)
     logos.add(String(images[0]))
   }
   expect(logos.size).toBe(1)

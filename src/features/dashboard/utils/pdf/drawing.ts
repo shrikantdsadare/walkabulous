@@ -1,3 +1,4 @@
+import { postcard } from '../postcards'
 import mark from '../../../../shared/components/Logo/walk-pack.png?inline'
 import { PageSizes, rgb, StandardFonts, type PDFDocument, type PDFImage, type PDFPage } from 'pdf-lib'
 
@@ -38,7 +39,16 @@ export async function resources(doc: PDFDocument) {
     images.set(key, result)
     return result
   }
-  return { normal, bold, characters, image, logo: await doc.embedPng(mark) }
+  async function destination(city: string) {
+    const scene = postcard(city)
+    if (!scene) return
+    const cached = images.get(scene.src)
+    if (cached) return cached
+    const photo = await doc.embedJpg(await scene.load())
+    images.set(scene.src, photo)
+    return photo
+  }
+  return { normal, bold, characters, image, destination, logo: await doc.embedPng(mark) }
 }
 
 export function drawing(page: PDFPage, fonts: Awaited<ReturnType<typeof resources>>) {
@@ -79,7 +89,12 @@ export function drawing(page: PDFPage, fonts: Awaited<ReturnType<typeof resource
     page.drawImage(fonts.logo, { x, y: h - top - size, width: size, height: size })
   }
 
-  return { text, box, name, logo, height: h, width: page.getWidth() }
+  async function destination(city: string, x: number, top: number, size: number) {
+    const photo = await fonts.destination(city)
+    if (photo) page.drawImage(photo, { x, y: h - top - size, width: size, height: size })
+  }
+
+  return { text, box, name, logo, destination, height: h, width: page.getWidth() }
 }
 
 export type Pen = ReturnType<typeof drawing>

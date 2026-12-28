@@ -1,3 +1,4 @@
+import { postcard } from './postcards'
 import { expect, test } from 'vitest'
 import { journey } from './journey'
 import { summarize } from './metrics'
@@ -18,4 +19,14 @@ test('long periods show multiples of the longest available route', () => {
   expect(journey(5700)).toMatchObject({
     from: 'Srinagar', to: 'Kanyakumari', comparison: '2×',
   })
+})
+
+test('all India routes have matching local artwork for the dashboard and PDF', async () => {
+  const destinations = new Set<string>()
+  for (const km of [5, 16, 28, 62, 120, 180, 235, 290, 440, 520, 840, 1150, 1300, 1660, 1760, 2080, 2850]) {
+    const scene = postcard(journey(km).to)
+    expect(await scene?.load()).toMatch(/^data:image\/jpeg;base64,/)
+    destinations.add(scene!.src)
+  }
+  expect(destinations.size).toBe(14)
 })

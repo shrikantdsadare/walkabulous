@@ -47,14 +47,16 @@ function activity({ text, box }: Pen, data: Report) {
   })
 }
 
-function route({ text, box }: Pen, km: number) {
+async function route({ text, box, destination }: Pen, km: number) {
   const { from, to, comparison, distance } = journey(km)
   box(30, 392, 535, 62, tint)
-  text('INDIA JOURNEY', 44, 413, 8, purple, true)
-  text(km ? from + '   /   ' + to : 'Ready for the first step', 44, 436, 15, ink, true, 241)
+  if (km) await destination(to, 30, 392, 62)
+  const left = km ? 105 : 44
+  text('INDIA JOURNEY', left, 413, 8, purple, true)
+  text(km ? from + '   /   ' + to : 'Ready for the first step', left, 436, 14, ink, true, 203)
   const line = km ? (km < .05 ? '<0.1' : num(km)) + ' km is ' + comparison + ' the ' + num(distance) + ' km route.'
     : 'Log steps to discover a distance across India.'
-  text(line, 550, 427, 10, purple, true, 250, true)
+  text(line, 550, 427, 10, purple, true, 230, true)
 }
 
 export async function overview(pen: Pen, team: string, period: Period, data: Report,
@@ -71,7 +73,7 @@ export async function overview(pen: Pen, team: string, period: Period, data: Rep
   else text(data.rows.length + ' members    /    ' + data.count + ' logged person-days', 30, 108, 10, tint)
   summary(pen, data, previous, period)
   activity(pen, data)
-  route(pen, data.km)
+  await route(pen, data.km)
   box(30, height - 39, pen.width - 60, .6, rule)
   text('Average and goals use logged days only. Distance assumes 0.75 m per step and straight-line routes.',
     30, height - 21, 8, muted)
