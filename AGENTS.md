@@ -51,8 +51,12 @@ Use React, strict TypeScript and npm. Read the relevant feature and tests before
   task-owned changes after verification. Honor local-only requests. Within authorized Git
   scope, publish to a task branch by default, verify the remote commit and check CI when
   available. Fix failures caused by the change. Distinguish local results from remote CI.
-  Respect branch protections and require authorization for merges, direct main updates,
-  releases, deployments, destructive operations or new costs.
+- For routine Walk Pack delivery within the user's authorized scope, merge the reviewed
+  task branch into `main` without another prompt once tests, independent review, security
+  checks and required CI pass. Respect narrower requests and all repository protections.
+  Stop for significant risk or unresolved blockers. Never bypass checks or force-push.
+  Verify the merged revision on the remote. Releases, deployments, destructive operations
+  and new costs still require separate authorization.
 
 ## Agent workflow
 
