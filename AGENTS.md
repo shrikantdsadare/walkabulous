@@ -35,6 +35,25 @@ Use React, strict TypeScript and npm. Read the relevant feature and tests before
 - Run `npm run check` before handoff. Report any failures or skipped checks.
   Keep package-lock.json in sync with package.json using npm.
 
+## Hands-off delivery
+
+- Start from the requested outcome. Inspect the current state, establish acceptance criteria
+  and select the relevant roles yourself. Continue through the requested scope without
+  waiting for approval of plans, assignments, ordinary implementation choices or fixes.
+- Prefer existing conventions and reversible defaults. Record consequential assumptions in
+  the handoff. Keep progress updates short and focused on decisions, results and blockers.
+- Ask only when a material product decision has no safe default, access is missing or an
+  action needs authorization. Check existing permissions first. Bundle related questions,
+  recommend a path and continue independent work while waiting. Never request secrets in chat.
+- Diagnose failures and retest after a meaningful change. Preserve existing work and test
+  coverage. If blocked, report the evidence, what remains and the smallest action needed.
+- For implementation tasks, review the final diff, check for private data and commit only
+  task-owned changes after verification. Honor local-only requests. Within authorized Git
+  scope, publish to a task branch by default, verify the remote commit and check CI when
+  available. Fix failures caused by the change. Distinguish local results from remote CI.
+  Respect branch protections and require authorization for merges, direct main updates,
+  releases, deployments, destructive operations or new costs.
+
 ## Agent workflow
 
 The main Codex session coordinates delivery. Use the project agents in `.codex/agents/`

@@ -42,8 +42,9 @@ Start a fresh session to load the [nine roles](.codex/agents/) and use the
 [workflow in AGENTS.md](AGENTS.md#agent-workflow). The coordinator selects relevant
 roles for a task. GitHub Actions runs the project checks independently of Codex.
 
-Example request for the next design step
+Describe the outcome and any constraints. The coordinator handles role selection,
+implementation, review, fixes and checks within the [delivery guidelines](AGENTS.md#hands-off-delivery).
+For a design-only task, a short request is enough.
 
-> Ask planner and designer to propose the team dashboard mock using synthetic data.
-> Have architect check how the design handles reports without team identifiers.
-> Return the design and open decisions only.
+> Mock up a team dashboard with synthetic data. Show how to assign a team when
+> the report has no team column. Stop at the design.
