@@ -16,6 +16,9 @@ at `/account`. These two sets of teams remain separate.
    Choose **By member** to compare walkers. Select a bar or leaderboard row to see
    personal metrics. Day view opens the member comparison automatically.
 5. Use the moon or sun in the header to switch themes. Your browser remembers this preference.
+6. Choose **Export PDF** to download the selected period. The first page includes the team
+   overview and leaderboard, followed by one page per member in rank order. A member filter
+   still exports the whole team. The browser generates the PDF locally.
 
 The dashboard stores names, goals and daily counts in localStorage on the current browser
 and origin. Anyone using that browser profile can access them. Local teams have no
@@ -122,7 +125,7 @@ entries. Overlapping values replace previous counts after confirmation. Existing
 goals are retained. New members without a positive goal default to 10,000 steps.
 
 Choose **Set daily goal** on the dashboard to update one walker or all current members.
-The leaderboard shows the daily target and misses for the selected period. Each logged
+The leaderboard ranks walkers by fewest misses, then highest total steps. Exact ties share a rank. Walkers without entries are unranked. Each logged
 day below the target counts once, including zero. A dash means there are no entries.
 
 Daily average and goal hit rate use recorded member-days. Goal changes apply

@@ -1,3 +1,4 @@
+import { ExportPdf } from './ExportPdf/ExportPdf'
 import { useState } from 'react'
 import { CalendarDays, ChevronDown, ChevronLeft, ChevronRight, Plus, Target, Upload, UsersRound } from 'lucide-react'
 import type { Team } from '../../../shared/types'
@@ -30,6 +31,7 @@ export function Dashboard({ team, day, onSaveGoal, saveError, onDay, onLog, onMe
     <div className={s.heading}>
       <h1>Team overview{team.id === 'demo' && <span className={s.sample}>Sample</span>}</h1>
       <div>
+        {team.members.length > 0 && <ExportPdf key={team.id} team={team} day={day} period={period} filtered={!!person}/>}
         {team.members.length > 0 && <button className="secondary" onClick={() => setEditing(true)}>
           <Target size={17}/>Set daily goal
         </button>}
@@ -74,7 +76,7 @@ export function Dashboard({ team, day, onSaveGoal, saveError, onDay, onLog, onMe
         <Journey km={data.km} period={period}/>
       </div>
       <Leaderboard data={board} onSelect={id => { filter(id); window.scrollTo(0, 0) }} onMembers={onMembers}/>
-      <p className={s.note}>Misses count logged days below the daily goal. Unreported days are excluded from averages and goals. The leaderboard includes the whole team.
+      <p className={s.note}>Misses count logged days below the daily goal. Unreported days are excluded from averages and goals. The whole team ranks by fewest misses, then highest total steps.
         Distance assumes 0.75 m per step. India journeys compare straight-line distances.</p>
     </>}
   </div>

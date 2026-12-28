@@ -1,3 +1,4 @@
+import { ranks } from '../utils/ranks'
 import { useState } from 'react'
 import { MissedDays } from './MissedDays'
 import { ArrowRight, ChevronRight, Trophy } from 'lucide-react'
@@ -14,15 +15,6 @@ function initials(name: string) {
   return name.split(' ').slice(0, 2).map(word => Array.from(word)[0]).join('').toUpperCase()
 }
 
-function ranks(rows: Report['rows']) {
-  const byTotal = new Map<number, number>()
-  return rows.map(({ count, total }, index) => {
-    if (!count) return '—'
-    if (!byTotal.has(total)) byTotal.set(total, index + 1)
-    return byTotal.get(total)
-  })
-}
-
 export function Leaderboard({ data, onSelect, onMembers }: Props) {
   const [selected, select] = useState('')
   const walker = data.rows.find(row => row.member.id === selected)
@@ -36,7 +28,7 @@ export function Leaderboard({ data, onSelect, onMembers }: Props) {
       {data.rows.length === 0 ? (
         <p className={s.empty}>Add a member or import a report to see the team standings.</p>
       ) : (
-        <table className={s.board} aria-label="Members ranked by total steps">
+        <table className={s.board} aria-label="Members ranked by fewest misses, then highest total steps">
           <thead>
             <tr>
               <th scope="col" className={s.rank}>Rank</th>

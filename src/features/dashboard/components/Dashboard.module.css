@@ -1,7 +1,8 @@
 .page { display: grid; gap: 20px; }
 .heading, .heading div, .filters, .range, .range label, .range button, .member { display: flex; align-items: center; }
-.heading { justify-content: space-between; }
-.heading div { gap: 10px; }
+.heading { justify-content: space-between; gap: 14px; }
+.heading h1 { flex-shrink: 0; }
+.heading div { gap: 10px; flex-wrap: wrap; justify-content: end; }
 .filters { gap: 16px; flex-wrap: wrap; }
 .tabs { display: flex; background: light-dark(#eaeaf3, #292e46); padding: 4px; border-radius: 11px; }
 .tabs button { border-radius: 8px; padding: 8px 22px; font-size: 14px; color: var(--muted); }
@@ -59,10 +60,19 @@
   .member svg:last-child { right: 7px; }
 }
 
-@media (width <= 720px) {
-  .heading { align-items: start; flex-direction: column; gap: 14px; }
-  .heading div { width: 100%; flex-wrap: wrap; }
+@media (width <= 980px) {
+  .heading { align-items: start; flex-direction: column; }
+  .heading div { width: 100%; }
   .heading button { flex: 1; white-space: nowrap; }
+}
+
+@media (width <= 650px) {
+  .heading div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .heading button { padding: 0 4px; font-size: 13px; gap: 4px; }
+  .heading button:last-of-type:nth-of-type(odd) { grid-column: 1 / -1; }
+}
+
+@media (width <= 720px) {
   .tabs { flex: 1; }
   .tabs button { flex: 1; padding-inline: 6px; }
   .heading button:first-child:nth-last-child(3) { flex-basis: 100%; }

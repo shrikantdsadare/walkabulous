@@ -75,7 +75,7 @@ export function report(members: Member[], day: string, period: Period, offset = 
     missedDays.sort((a, b) => b.date.localeCompare(a.date))
     const shortfall = missedDays.reduce((sum, day) => sum + day.shortfall, 0)
     return { member: { id, name, goal }, missedDays, shortfall, ...summarize(values, values.length - missedDays.length) }
-  }).sort((a, b) => b.total - a.total || b.count - a.count)
+  }).sort((a, b) => Number(!a.count) - Number(!b.count) || a.misses - b.misses || b.total - a.total)
   const points = [...groups.values()].map(({ name, detail, values, hits }) =>
     ({ name, detail, ...summarize(values, hits) }))
   return {
