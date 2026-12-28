@@ -1,1 +1,1 @@
-export { ReportsHome } from './components/ReportsHome/ReportsHome'
+export { ImportReport } from './components/ImportReport/ImportReport'

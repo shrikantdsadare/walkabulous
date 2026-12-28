@@ -1,0 +1,32 @@
+.editor,
+.editor label {
+  display: grid;
+  gap: 20px;
+}
+
+.editor label {
+  font-size: 14px;
+  font-weight: 600;
+  gap: 8px;
+}
+
+.editor h2 {
+  margin: 0;
+}
+
+.editor p {
+  margin: -10px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.editor .error {
+  color: light-dark(#b52d48, #ffa9b4);
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}

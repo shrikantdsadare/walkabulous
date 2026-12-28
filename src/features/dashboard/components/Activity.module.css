@@ -1,0 +1,53 @@
+.panel { min-width: 0; padding: 24px; border-radius: 18px; border: 1px solid var(--border); background: var(--surface); }
+.head, .key, .key span, .grid, .plot { display: flex; }
+.head { align-items: center; justify-content: space-between; }
+.key { margin-top: 15px; gap: 18px; font-size: 12px; color: var(--muted); }
+.key span { align-items: center; gap: 6px; }
+.key span::before { content: ""; width: 10px; height: 10px; background: #7e68f9; border-radius: 3px; }
+.key span + span::before { background: none; width: 18px; height: 0; border-top: 2px dashed #ff9043; }
+.grid { height: 177px; margin: 29px 0 30px; gap: 15px; }
+.axis, .lines { display: flex; flex-direction: column; justify-content: space-between; }
+.axis { margin-block: -8px; text-align: right; }
+.axis, .tick { font-size: 12px; font-weight: 500; color: var(--muted); }
+.plot { position: relative; flex: 1; }
+.mean, .lines { position: absolute; inset: 0; pointer-events: none; }
+.lines div { border-top: 1px dashed var(--border); }
+.lines div:last-child { border-top-style: solid; }
+.column { flex: 1; min-width: 0; position: relative; }
+.column svg { display: block; width: 54%; max-width: 47px; margin: auto; }
+.column:hover rect, .column:focus-visible rect { fill: var(--accent); }
+.tick { position: absolute; inset: calc(100% + 12px) 0 auto; display: flex; justify-content: center; }
+
+.tip {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  transform: translateX(-50%);
+  top: -22px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 12px;
+  padding: 7px 10px;
+  white-space: nowrap;
+  border-radius: 8px;
+}
+.column:nth-child(-n+5) .tip { left: 0; transform: none; }
+.column:nth-last-child(-n+5) .tip { right: 0; left: auto; transform: none; }
+.empty { padding: 100px 0; text-align: center; color: var(--muted); }
+
+@media (width <= 570px) {
+  .panel { padding: 16px; }
+  .key { gap: 8px; font-size: 10px; }
+  .grid { height: 145px; gap: 8px; }
+  .tick, .axis { font-size: 10px; }
+  .head h2 { font-size: 16px; }
+}
+
+.tabs { display: flex; padding: 3px; border: 1px solid var(--border); border-radius: 10px; }
+.tabs button { padding: 6px 10px; font-size: 12px; color: var(--muted); border-radius: 7px; }
+.tabs button[aria-pressed="true"] { color: var(--accent); background: color-mix(in srgb, var(--accent) 11%, transparent); }
+
+@media (width <= 570px) {
+  .head { flex-wrap: wrap; gap: 8px; }
+  .tabs button { font-size: 11px; padding: 5px 7px; }
+}

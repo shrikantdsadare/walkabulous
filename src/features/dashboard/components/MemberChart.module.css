@@ -1,0 +1,44 @@
+.caption, .person {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.caption { color: var(--muted); font-size: 13px; margin: 14px 0 10px; }
+.caption svg { color: var(--accent); }
+.lanes { overflow-y: auto; max-height: 212px; padding: 4px; margin-inline: -4px; }
+
+.lane {
+  display: grid;
+  grid-template-columns: minmax(0, 25%) 1fr minmax(70px, auto);
+  gap: 16px;
+  padding: 0 6px;
+  height: 40px;
+  width: 100%;
+  align-items: center;
+  font-size: 14px;
+  border-radius: 10px;
+}
+.lane[aria-pressed="true"], .lane:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.lane strong { text-align: right; font-variant-numeric: tabular-nums; }
+.person span { white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+.person svg { color: #d98209; fill: #ffce49; flex: none; }
+.track { fill: color-mix(in srgb, var(--muted) 10%, transparent); }
+.bar { fill: #8062f5; }
+.lane:nth-child(5n+2) .bar { fill: #25b99a; }
+.lane:nth-child(5n+3) .bar { fill: #ff9958; }
+.lane:nth-child(5n+4) .bar { fill: #6496ff; }
+.lane:nth-child(5n) .bar { fill: #e779b0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .bar { animation: run 500ms ease-out; transition: width 300ms ease; }
+}
+
+@keyframes run {
+  from { transform: scaleX(0); }
+}
+
+@media (width <= 570px) {
+  .lane { grid-template-columns: minmax(0, 33%) 1fr minmax(48px, auto); gap: 8px; font-size: 12px; }
+  .caption { font-size: 12px; }
+}

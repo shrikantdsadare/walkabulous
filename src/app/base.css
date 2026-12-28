@@ -1,6 +1,77 @@
-body {
-  margin: 0;
-  background: #f4f8f3;
-  color: #113e37;
-  font-family: system-ui, sans-serif;
+@import url("@fontsource-variable/dm-sans");
+
+:root {
+  font-family: "DM Sans Variable", sans-serif;
+
+  --surface: light-dark(white, #1c2031);
+  --subtle: light-dark(#f8f9fc, #24293e);
+  --field-border: light-dark(#d9ddea, #49516d);
+  --accent-soft: light-dark(#efebff, #352e5b);
+  --primary: light-dark(#6046ed, #7155ed);
+  --ink: light-dark(#191c32, #f1f2ff);
+  --accent: light-dark(#6046ed, #b4a5ff);
+  --muted: light-dark(#5e667c, #b4bcd4);
+  --border: light-dark(#e5e7ef, #32394f);
+
+  color-scheme: light dark;
+  color: var(--ink);
+  background: light-dark(#f6f7fb, #121523);
+  font-synthesis: none;
+}
+
+:root[data-theme="dark"] { color-scheme: dark; }
+:root[data-theme="light"] { color-scheme: light; }
+* { box-sizing: border-box; }
+body, h1, h2, h3, p { margin: 0; }
+h1 { font-size: 30px; letter-spacing: -1.2px; }
+h2 { font-size: 20px; letter-spacing: -0.6px; }
+button, input, select { font: inherit; color: inherit; }
+
+button {
+  cursor: pointer;
+  background: none;
+  padding: 0;
+  border: 0;
+  font-weight: 600;
+}
+
+button, a { -webkit-tap-highlight-color: transparent; }
+button:disabled { opacity: 0.5; cursor: default; }
+:focus-visible { outline: 3px solid #9678ff; outline-offset: 2px; }
+
+input:not([type="checkbox"], [type="radio"]), select {
+  padding: 10px 12px;
+  border: 1px solid var(--field-border);
+  background: var(--surface);
+  border-radius: 10px;
+  min-width: 0;
+  font-size: 15px;
+}
+
+.primary, .secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 17px;
+  min-height: 42px;
+  font-size: 14px;
+  font-weight: 650;
+  border-radius: 11px;
+  transition: background 150ms;
+}
+
+.primary {
+  color: white;
+  background: var(--primary);
+  box-shadow: 0 2px 4px #4b31c424;
+}
+
+.secondary { background: var(--surface); border: 1px solid var(--field-border); }
+.primary:hover:enabled { background: light-dark(#4931d0, #6447e1); }
+.secondary:hover:enabled { background: var(--accent-soft); }
+
+@media (width <= 650px) {
+  h1 { font-size: 26px; }
+  .primary, .secondary { padding: 0 12px; }
 }

@@ -1,0 +1,136 @@
+.page {
+  --gutter: clamp(16px, 3vw, 30px);
+
+  overflow-wrap: anywhere;
+}
+
+.heading,
+.actions,
+.team,
+.person {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.heading {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.actions {
+  flex-wrap: wrap;
+}
+
+.roster {
+  background: var(--surface);
+  border-radius: 18px;
+  border: 1px solid var(--border);
+}
+
+.team {
+  padding: 18px var(--gutter);
+  color: var(--accent);
+}
+
+.team h2 {
+  color: var(--ink);
+}
+
+.team span {
+  flex-shrink: 0;
+  font-size: 14px;
+  margin-left: auto;
+  color: var(--muted);
+}
+
+.edit {
+  color: var(--muted);
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+}
+
+.edit:hover,
+.avatar {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 50%;
+}
+
+.row:nth-child(3n) .avatar {
+  background: light-dark(#dcf6ed, #16443d);
+  color: light-dark(#157462, #85ead8);
+}
+
+.row:nth-child(3n + 1) .avatar {
+  background: light-dark(#fff2d8, #54381e);
+  color: light-dark(#8c5209, #ffca87);
+}
+
+.row,
+.columns {
+  display: grid;
+  align-items: center;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr) 20% 20% 38px;
+  border-top: 1px solid var(--border);
+  padding: 15px var(--gutter);
+  font-weight: 550;
+  font-size: 15px;
+}
+
+.columns {
+  color: var(--muted);
+  background: var(--subtle);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.empty {
+  padding: 50px 25px;
+  text-align: center;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+}
+
+.empty svg { color: var(--accent); }
+
+.empty h3 {
+  margin: 14px auto 6px;
+  color: var(--ink);
+}
+
+@media (width <= 560px) {
+  .row,
+  .columns {
+    grid-template-columns: minmax(0, 1fr) 70px 38px;
+    gap: 6px;
+  }
+
+  .row > :nth-child(3),
+  .columns > :nth-child(3),
+  .team > svg {
+    display: none;
+  }
+
+  .actions { gap: 6px; }
+  .actions button { font-size: 13px; }
+  .team { gap: 4px; }
+  .person { gap: 8px; }
+  .avatar { width: 30px; height: 30px; font-size: 12px; }
+}

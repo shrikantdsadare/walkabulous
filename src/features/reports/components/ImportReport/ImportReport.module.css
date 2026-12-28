@@ -1,0 +1,129 @@
+.panel {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}
+
+.panel h2,
+.panel p {
+  margin: 0;
+}
+
+.panel p,
+.summary,
+.people {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.summary strong,
+.people strong,
+.panel p strong {
+  color: var(--ink);
+}
+
+.upload,
+.replace {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  cursor: pointer;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px dashed #aaa0f7;
+  border-radius: 14px;
+  padding: 12px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.upload {
+  flex-direction: column;
+  padding: 30px 12px;
+}
+
+.upload span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.panel input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  padding: 0;
+}
+
+.panel label:focus-within,
+.panel label:hover {
+  outline: 2px solid var(--accent);
+}
+
+.panel .error,
+.panel .warning {
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.panel .error {
+  background: light-dark(#fff0ef, #4a273a);
+  color: light-dark(#a2222b, #ffa9b4);
+}
+
+.panel .warning {
+  background: light-dark(#fff6df, #473520);
+  color: light-dark(#814807, #ffd492);
+}
+
+.summary,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.people {
+  padding: 0;
+  margin: 0;
+  max-height: 190px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.people li {
+  display: grid;
+  grid-template-columns: 1fr auto minmax(0, 36%);
+  gap: 6px;
+  align-items: center;
+  padding: 10px;
+  font-size: 13px;
+}
+
+.people li + li {
+  border-top: 1px solid var(--border);
+}
+
+.people span:first-of-type {
+  color: var(--accent);
+  font-size: 12px;
+}
+
+.people span:last-of-type {
+  text-align: right;
+}
+
+.actions {
+  justify-content: flex-end;
+  padding-top: 6px;
+}
+
+.create { color: var(--accent); text-decoration: underline; }

@@ -1,0 +1,128 @@
+.page {
+  --gutter: clamp(16px, 3vw, 30px);
+
+  overflow-wrap: anywhere;
+}
+
+.heading,
+.controls,
+.actions,
+.row,
+.columns,
+.date {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.heading,
+.controls,
+.actions {
+  flex-wrap: wrap;
+}
+
+.heading {
+  margin-bottom: 24px;
+}
+
+.heading p {
+  margin-top: 4px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.card,
+.empty {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+}
+
+.empty {
+  padding: 48px 24px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.controls {
+  padding: 20px var(--gutter) 12px;
+}
+
+.date {
+  gap: 5px;
+}
+
+.date button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 40px;
+  border-radius: 10px;
+}
+
+.error button {
+  margin-left: 6px;
+  text-decoration: underline;
+}
+
+.actions span {
+  margin-right: auto;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.date button:hover {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.hint,
+.error {
+  color: var(--muted);
+  padding: 0 var(--gutter) 18px;
+  font-size: 14px;
+}
+
+.row,
+.columns,
+.actions {
+  border-top: 1px solid var(--border);
+  font-size: 15px;
+  font-weight: 550;
+  padding: 12px var(--gutter);
+}
+
+.columns {
+  font-size: 13px;
+  color: var(--muted);
+  background: var(--subtle);
+}
+
+.row input,
+.columns span:last-child {
+  flex: none;
+  width: clamp(96px, 20vw, 156px);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.row input[aria-invalid="true"] {
+  border-color: light-dark(#b52d48, #ffa9b4);
+}
+
+.error {
+  color: light-dark(#b52d48, #ffa9b4);
+}
+
+
+.actions {
+  justify-content: flex-end;
+  padding-block: 20px;
+}
+
+
+@media (width <= 480px) {
+  .actions span { width: 100%; }
+  .date { gap: 0; }
+}

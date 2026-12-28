@@ -1,0 +1,93 @@
+.page { display: grid; gap: 20px; }
+.heading, .heading div, .filters, .range, .range label, .range button, .member { display: flex; align-items: center; }
+.heading { justify-content: space-between; }
+.heading div { gap: 10px; }
+.filters { gap: 16px; flex-wrap: wrap; }
+.tabs { display: flex; background: light-dark(#eaeaf3, #292e46); padding: 4px; border-radius: 11px; }
+.tabs button { border-radius: 8px; padding: 8px 22px; font-size: 14px; color: var(--muted); }
+.tabs button[aria-pressed="true"] { color: var(--accent); background: var(--surface); box-shadow: 0 1px 4px #1d194621; }
+
+.range, .member {
+  border: 1px solid var(--field-border);
+  background: var(--surface);
+  border-radius: 11px;
+  height: 42px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.range button { height: 100%; padding: 10px; color: var(--muted); }
+.range button:hover { color: var(--accent); }
+.range label { position: relative; height: 100%; gap: 9px; padding: 0 6px; }
+.range input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; }
+.range input::-webkit-calendar-picker-indicator { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; }
+.range:focus-within { outline: 2px solid var(--accent); }
+.member { margin-left: auto; position: relative; max-width: 260px; }
+.member svg { pointer-events: none; position: absolute; left: 13px; }
+.blank svg { color: var(--accent); }
+.member svg:last-child { left: auto; right: 12px; }
+
+.member select {
+  appearance: none;
+  padding: 0 37px 0 39px;
+  border: 0;
+  height: 100%;
+  font-size: 14px;
+  cursor: pointer;
+  text-overflow: ellipsis;
+  field-sizing: content;
+}
+
+.split { display: grid; gap: 20px; grid-template-columns: 1.78fr 1fr; }
+.note { color: var(--muted); font-size: 12px; text-align: center; }
+.blank { padding: 80px 24px; border-radius: 18px; background: var(--surface); text-align: center; overflow-wrap: anywhere; }
+.blank h2 { margin: 12px 0; }
+.blank p { max-width: 410px; margin: 0 auto 22px; color: var(--muted); }
+
+@media (width <= 860px) {
+  .split { grid-template-columns: 1fr; }
+  .page, .split { gap: 14px; }
+}
+
+@media (width <= 740px) {
+  .filters { gap: 12px; }
+  .tabs button { padding: 8px 12px; font-size: 13px; }
+  .range { order: 3; width: 100%; justify-content: space-between; }
+  .member { max-width: 43%; }
+  .member select { font-size: 13px; padding-left: 30px; padding-right: 26px; }
+  .member svg { left: 8px; width: 14px; }
+  .member svg:last-child { right: 7px; }
+}
+
+@media (width <= 550px) {
+  .heading { align-items: start; flex-direction: column; gap: 14px; }
+  .heading div { width: 100%; }
+  .heading button { flex: 1; }
+  .tabs { flex: 1; }
+  .tabs button { flex: 1; padding-inline: 6px; }
+  .member { max-width: 45%; }
+}
+
+.sample {
+  display: inline-block;
+  vertical-align: middle;
+  margin: 0 0 4px 12px;
+  letter-spacing: 0;
+  font-size: 12px;
+  padding: 4px 9px;
+  font-weight: 600;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 20px;
+}
+
+@media (width <= 860px) {
+  .tabs button { padding-inline: 12px; }
+}
+
+@media (width <= 550px) {
+  .tabs { flex: 1 0 100%; }
+  .member { max-width: 100%; width: 100%; order: 4; }
+  .member select { width: 100%; }
+  .filters { gap: 8px; }
+}

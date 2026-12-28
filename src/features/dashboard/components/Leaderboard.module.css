@@ -1,0 +1,180 @@
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px #29365704;
+}
+
+.header,
+.header h2,
+.header button,
+.member button,
+.rate {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header {
+  padding: 18px 24px;
+  justify-content: space-between;
+}
+
+.arrow svg { vertical-align: middle; }
+
+.header h2 svg {
+  color: #ee9907;
+  fill: #ffd967;
+}
+
+.header button {
+  color: var(--accent);
+  font-size: 14px;
+  gap: 6px;
+  min-height: 32px;
+}
+
+.empty { padding: 12px 24px 26px; color: var(--muted); }
+
+.board {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.board th,
+.board td {
+  padding: 12px 6px;
+  border-top: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+
+.board thead th {
+  background: var(--subtle);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.board tbody tr { position: relative; }
+.board tbody tr:hover { background: var(--accent-soft); }
+.board tbody tr:focus-within { outline: 2px solid var(--accent); outline-offset: -3px; }
+
+.rank {
+  width: 8%;
+  text-align: center;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.rank span {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  border-radius: 50%;
+}
+
+.rank [data-place="1"],
+.rank [data-place="2"],
+.rank [data-place="3"] {
+  background: linear-gradient(135deg, var(--shine), var(--metal));
+  border: 1px solid var(--metal);
+  box-shadow: inset 0 0 0 2px #ffffff6b;
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.rank [data-place="1"] { --metal: #f9bb24; --shine: #fff3ac; color: #805006; }
+.rank [data-place="2"] { --metal: #b6bfce; --shine: #f0f6ff; color: #46536d; }
+.rank [data-place="3"] { --metal: #e69d62; --shine: #ffe1b9; color: #763c17; }
+
+.member button {
+  width: 100%;
+  text-align: left;
+  font-weight: 650;
+  outline: none;
+}
+
+.header button:hover { text-decoration: underline; }
+
+.member button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.name { overflow-wrap: anywhere; }
+
+.avatar {
+  display: grid;
+  place-items: center;
+  flex: 0 0 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #eae3ff;
+  color: #6544bd;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.board tr:nth-child(6n+2) .avatar { background: #d5f4ed; color: #127362; }
+.board tr:nth-child(6n+3) .avatar { background: #ffe5dd; color: #b44427; }
+.board tr:nth-child(6n+4) .avatar { background: #ddebff; color: #2c5bb5; }
+.board tr:nth-child(6n+5) .avatar { background: #ffe3f0; color: #a43671; }
+.board tr:nth-child(6n) .avatar { background: #fff2c6; color: #91600c; }
+.total { width: 17%; font-weight: 700; }
+.average, .distance { width: 14%; color: var(--muted); }
+.hit { width: 18%; }
+.arrow { width: 5%; color: #8990a6; text-align: center; }
+.rate { font-weight: 600; font-size: 13px; }
+
+.rate progress {
+  height: 7px;
+  width: min(65%, 124px);
+  border: 0;
+  border-radius: 12px;
+  background: light-dark(#eeecfc, #3c4064);
+  appearance: none;
+  overflow: hidden;
+}
+
+.rate progress::-webkit-progress-bar { background: light-dark(#eeecfc, #3c4064); }
+.rate progress::-webkit-progress-value { background: light-dark(#8065f4, #a592ff); border-radius: 12px; }
+.rate progress::-moz-progress-bar { background: light-dark(#8065f4, #a592ff); border-radius: 12px; }
+
+@media (width <= 860px) {
+  .average { display: none; }
+  .distance { width: 17%; }
+  .hit { width: 21%; }
+  .rate progress { width: 52%; }
+}
+
+@media (width <= 680px) {
+  .distance { display: none; }
+  .header { padding: 12px 14px; }
+  .header h2 { font-size: 17px; gap: 6px; }
+  .header button { font-size: 12px; }
+  .board { font-size: 13px; }
+  .board td, .board th { padding: 10px 3px; }
+  .board thead th { font-size: 11px; }
+  .rank { width: 11%; }
+  .total { width: 21%; }
+  .hit { width: 20%; text-align: center; }
+  .rate { flex-direction: column-reverse; gap: 3px; font-size: 12px; }
+  .rate progress { width: 76%; height: 4px; }
+  .arrow { width: 7%; }
+  .member button { gap: 6px; }
+  .avatar { flex-basis: 28px; height: 28px; font-size: 11px; }
+}
+
+@media (width <= 410px) {
+  .avatar { display: none; }
+  .header button svg { display: none; }
+  .rank { width: 13%; }
+  .total { width: 24%; }
+}
